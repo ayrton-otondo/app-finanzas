@@ -22,6 +22,6 @@
       "expo-font",
       ["expo-splash-screen", { "backgroundColor": "#0a0c0e", "image": "./assets/images/splash-icon.png", "imageWidth": 76 }]
     ],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "experiments": { "baseUrl": "/app-finanzas", "typedRoutes": true, "reactCompiler": true }
   }
 }
