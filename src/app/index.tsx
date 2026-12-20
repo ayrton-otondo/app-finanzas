@@ -1,5 +1,5 @@
-import { Gallery } from '@/screens/gallery';
+import { Home } from '@/screens/home';
 
-export default function Index() {
-  return <Gallery />;
+export default function Route() {
+  return <Home />;
 }

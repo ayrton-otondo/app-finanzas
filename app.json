@@ -8,7 +8,9 @@
     "scheme": "appfinanzas",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0a0c0e",
-    "ios": { "icon": "./assets/expo.icon" },
+    "ios": {
+      "icon": "./assets/expo.icon"
+    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#0a0c0e",
@@ -20,8 +22,20 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-splash-screen", { "backgroundColor": "#0a0c0e", "image": "./assets/images/splash-icon.png", "imageWidth": 76 }]
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0a0c0e",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-sharing"
     ],
-    "experiments": { "baseUrl": "/app-finanzas", "typedRoutes": true, "reactCompiler": true }
+    "experiments": {
+      "baseUrl": "/app-finanzas",
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
   }
 }

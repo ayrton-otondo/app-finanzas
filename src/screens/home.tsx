@@ -1,0 +1,249 @@
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/button';
+import { Card } from '@/components/card';
+import { CategoryBar } from '@/components/category-bar';
+import { Icon, type IconName } from '@/components/icon';
+import { IconButton } from '@/components/icon-button';
+import { Pill } from '@/components/pill';
+import { PressableScale } from '@/components/pressable-scale';
+import { Background } from '@/components/screen';
+import { Field, Option, Sheet } from '@/components/sheet';
+import { StatPill } from '@/components/stat-pill';
+import { TransactionRow } from '@/components/transaction-row';
+import { sampleTransactions } from '@/data/seed';
+import { useStore } from '@/data/store';
+import type { Kind } from '@/data/types';
+import { colors, gap, padding, radius, shadows, type } from '@/theme';
+import { currencySymbol, dayLabel, formatMoney, formatShort, groupByDay, periodLabel, periodRange, totals } from '@/utils/finance';
+
+export function Home() {
+  const { data, update, today } = useStore();
+  const insets = useSafeAreaInsets();
+  const [kind, setKind] = useState<Kind | null>('expense');
+  const [categoryId, setCategoryId] = useState<string | null>(null);
+  const [offset, setOffset] = useState(0);
+  const [search, setSearch] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<'list' | 'period' | null>(null);
+
+  const { period, currency, currentListId, monthStartDay } = data.settings;
+  const list = data.lists.find((l) => l.id === currentListId) ?? data.lists[0];
+  const all = data.transactions.filter((t) => t.listId === list.id);
+  const range = periodRange(period, today, offset, monthStartDay);
+  const inPeriod = all.filter((t) => t.date >= range.start && t.date <= range.end);
+  const sum = totals(inPeriod);
+  const barKind: Kind = kind ?? 'expense';
+  const categories = data.categories.filter((c) => c.kind === barKind);
+  const byId = new Map(data.categories.map((c) => [c.id, c]));
+
+  const query = search?.trim().toLowerCase();
+  const visible = query
+    ? all.filter((t) => [t.description, byId.get(t.categoryId)?.name, ...t.tags].join(' ').toLowerCase().includes(query))
+    : inPeriod.filter((t) => (!kind || t.kind === kind) && (!categoryId || t.categoryId === categoryId));
+
+  const symbol = currencySymbol(currency);
+  const toggleKind = (next: Kind) => {
+    setKind(kind === next ? null : next);
+    setCategoryId(null);
+  };
+
+  return (
+    <Background>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + padding.xs, paddingBottom: insets.bottom + 120 }]}>
+        <View style={styles.topBar}>
+          <View style={styles.listPill}>
+            <Pill label={list.name} onPress={() => setSheet('list')} />
+          </View>
+          <IconButton icon="calendar" label="Elegir período" onPress={() => setSheet('period')} />
+          <IconButton icon="sliders" label="Configuración" onPress={() => router.push('/settings')} />
+        </View>
+
+        {search !== null ? (
+          <Field autoFocus value={search} onChangeText={setSearch} placeholder="Buscar texto, categoría o etiqueta" />
+        ) : (
+          <>
+            <View style={styles.total}>
+              <Text style={[type.caption, styles.muted]}>Total · {periodLabel(period, range)}</Text>
+              <View style={styles.amount}>
+                <Text numberOfLines={1} adjustsFontSizeToFit style={type.displayTotal}>
+                  {formatMoney(sum.balance)}
+                </Text>
+                <Text style={[type.body, styles.currency]}>{currency}</Text>
+              </View>
+              <View style={styles.stats}>
+                <StatPill kind="expense" value={formatShort(sum.expense)} active={kind === 'expense'} onPress={() => toggleKind('expense')} />
+                <StatPill kind="income" value={formatShort(sum.income)} active={kind === 'income'} onPress={() => toggleKind('income')} />
+              </View>
+            </View>
+
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.bars}>
+              {categories.map((c) => {
+                const spent = inPeriod.filter((t) => t.categoryId === c.id).reduce((s, t) => s + t.cents, 0);
+                const budget = data.budgets[c.id];
+                const fill = budget ? spent / budget : spent / (sum[barKind] || 1);
+                return (
+                  <CategoryBar
+                    key={c.id}
+                    icon={c.icon as IconName}
+                    label={c.name}
+                    // Warning color from 80% of the budget.
+                    color={budget && fill >= 0.8 ? colors.warning : c.color}
+                    value={formatShort(spent)}
+                    fill={fill}
+                    selected={categoryId === c.id}
+                    onPress={() => setCategoryId(categoryId === c.id ? null : c.id)}
+                  />
+                );
+              })}
+            </ScrollView>
+          </>
+        )}
+
+        {groupByDay(visible).map((day) => (
+          <View key={day.date} style={styles.day}>
+            <View style={styles.dayHeader}>
+              <Text style={[type.caption, styles.muted]}>{dayLabel(day.date, today)}</Text>
+              <Text style={[type.caption, styles.muted]}>
+                {day.total < 0 ? '-' : ''}
+                {symbol} {formatMoney(Math.abs(day.total))}
+              </Text>
+            </View>
+            <Card>
+              {day.items.map((t) => {
+                const category = byId.get(t.categoryId);
+                return (
+                  <TransactionRow
+                    key={t.id}
+                    icon={(category?.icon ?? 'bag') as IconName}
+                    category={category?.name ?? 'Sin categoría'}
+                    title={t.description || category?.name || 'Movimiento'}
+                    tag={t.tags.join(' ')}
+                    amount={`${t.kind === 'income' ? '+' : ''}${symbol} ${formatMoney(t.cents)}`}
+                    onPress={() => router.push({ pathname: '/transaction', params: { id: t.id } })}
+                  />
+                );
+              })}
+            </Card>
+          </View>
+        ))}
+
+        {visible.length === 0 && (
+          <View style={styles.empty}>
+            <Text style={[type.body, styles.emptyText]}>
+              {query ? 'No hay resultados.' : all.length ? 'No hay movimientos con este filtro.' : 'Todavía no hay movimientos. Toca + para agregar el primero.'}
+            </Text>
+            {data.transactions.length === 0 && (
+              <Button
+                label="Cargar datos de ejemplo"
+                variant="glass"
+                onPress={() => update((d) => ({ ...d, tags: ['#valeria', '#internet'], transactions: sampleTransactions(list.id, today) }))}
+              />
+            )}
+          </View>
+        )}
+      </ScrollView>
+
+      <LinearGradient
+        colors={[`${colors.bgApp}00`, `${colors.bgApp}eb`, colors.bgApp]}
+        locations={[0, 0.55, 1]}
+        style={styles.fade}
+      />
+      <View style={[styles.actions, { bottom: insets.bottom + padding.md }]}>
+        <IconButton
+          icon={search === null ? 'search' : 'x'}
+          label={search === null ? 'Buscar' : 'Cerrar búsqueda'}
+          onPress={() => setSearch(search === null ? '' : null)}
+        />
+        <PressableScale accessibilityLabel="Agregar movimiento" onPress={() => router.push('/transaction')}>
+          <View style={styles.fab}>
+            <Icon name="plus" color={colors.textOnPrimary} />
+          </View>
+        </PressableScale>
+      </View>
+
+      <Sheet visible={sheet === 'list'} title="Tus listas" onClose={() => setSheet(null)}>
+        {data.lists.map((l) => (
+          <Option
+            key={l.id}
+            label={l.name}
+            selected={l.id === list.id}
+            onPress={() => {
+              update((d) => ({ ...d, settings: { ...d.settings, currentListId: l.id } }));
+              setCategoryId(null);
+              setSheet(null);
+            }}
+          />
+        ))}
+        <Option
+          label="Administrar listas"
+          onPress={() => {
+            setSheet(null);
+            router.push('/settings/lists');
+          }}
+        />
+      </Sheet>
+      <Sheet visible={sheet === 'period'} title="Período" onClose={() => setSheet(null)}>
+        {Array.from({ length: 13 }, (_, i) => 1 - i).map((o) => (
+          <Option
+            key={o}
+            label={periodLabel(period, periodRange(period, today, o, monthStartDay))}
+            detail={o === 0 ? 'actual' : undefined}
+            selected={o === offset}
+            onPress={() => {
+              setOffset(o);
+              setSheet(null);
+            }}
+          />
+        ))}
+      </Sheet>
+    </Background>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { paddingHorizontal: padding.md, gap: gap.lg },
+  topBar: { flexDirection: 'row', alignItems: 'center', gap: gap.sm },
+  listPill: { flex: 1, alignItems: 'flex-start' },
+  total: { alignItems: 'center', gap: gap.xs },
+  amount: { flexDirection: 'row', alignItems: 'flex-end', gap: gap.xs, maxWidth: '100%' },
+  currency: { color: colors.textMuted, marginBottom: padding.xs },
+  stats: {
+    flexDirection: 'row',
+    gap: gap['2xs'],
+    padding: padding['2xs'],
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.borderDefault,
+    backgroundColor: colors.glassFill,
+  },
+  bars: { flexGrow: 1, justifyContent: 'center', gap: gap.md },
+  day: { gap: gap.lg },
+  dayHeader: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: padding.xs },
+  muted: { color: colors.textMuted },
+  empty: { gap: gap.md, paddingVertical: padding.md },
+  emptyText: { color: colors.textSecondary, textAlign: 'center' },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, pointerEvents: 'none' },
+  actions: {
+    position: 'absolute',
+    left: padding.md,
+    right: padding.md,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  fab: {
+    width: 64,
+    height: 64,
+    borderRadius: radius.full,
+    backgroundColor: colors.brandPrimary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: `${shadows.glowDrop}, ${shadows.glowInner}`,
+  },
+});

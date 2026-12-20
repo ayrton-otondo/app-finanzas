@@ -8,9 +8,10 @@ Two agents build this project: Gemini (in Antigravity) and Claude (in Claude Cod
 3. Work only on your phase.
 
 ## Stack
-Expo (React Native), TypeScript strict, Expo Router, expo-sqlite, Reanimated.
+Expo (React Native), TypeScript strict, Expo Router, AsyncStorage, Reanimated.
 Use `npx expo install` for packages so versions match the SDK. Check the versioned docs (https://docs.expo.dev/versions/v58.0.0/) before using an API.
-Checks: `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`.
+Checks: `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`, `npm test`.
+Publish the web version: `./scripts/deploy-web.sh`.
 
 ## Design
 - Source of truth: Figma file `wAAMPOUyFkV1KGGU7SZnY5`. Local copy: `docs/design/`.
