@@ -1,0 +1,65 @@
+import type { TextStyle } from 'react-native';
+
+/** Values from docs/design/tokens.md. Dark mode only. */
+export const colors = {
+  bgApp: '#0a0c0e',
+  bgSurface: '#14171a',
+  bgSurfaceRaised: '#22262a',
+  glassFill: '#ffffff14',
+  glassFillStrong: '#ffffff29',
+  glassStroke: '#ffffff3d',
+  borderDefault: '#ffffff1f',
+  textPrimary: '#ffffff',
+  textSecondary: '#b3b9bf',
+  textMuted: '#6a7178',
+  textOnPrimary: '#022c1c',
+  brandPrimary: '#32d583',
+  brandPrimaryPressed: '#12b76a',
+  brandPrimarySubtle: '#32d58329',
+  brandGlow: '#32d58366',
+  expense: '#f97066',
+  income: '#32d583',
+  warning: '#fdb022',
+  overlayScrim: '#000000a3',
+} as const;
+
+export const categoryColors = ['#32d583', '#53b1fd', '#fdb022', '#f670c7', '#9b8afb', '#2ed3b7'] as const;
+
+export const padding = { none: 0, '2xs': 4, xs: 8, sm: 12, md: 16, lg: 20, xl: 24, '2xl': 32 } as const;
+export const gap = { '2xs': 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32 } as const;
+export const radius = { none: 0, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, full: 999 } as const;
+
+export const fonts = {
+  regular: 'Nunito_400Regular',
+  semibold: 'Nunito_600SemiBold',
+  bold: 'Nunito_700Bold',
+  extrabold: 'Nunito_800ExtraBold',
+} as const;
+
+const text = (fontFamily: string, fontSize: number, lineHeight: number, letterSpacing = 0): TextStyle => ({
+  fontFamily,
+  fontSize,
+  lineHeight,
+  letterSpacing,
+  color: colors.textPrimary,
+});
+
+export const type = {
+  displayTotal: text(fonts.extrabold, 48, 56, -1),
+  displayAmount: text(fonts.extrabold, 40, 48, -1),
+  titleLarge: text(fonts.bold, 28, 36),
+  titleMedium: text(fonts.bold, 22, 28),
+  headline: text(fonts.bold, 17, 24),
+  body: text(fonts.semibold, 15, 22),
+  captionStrong: text(fonts.semibold, 13, 18),
+  caption: text(fonts.regular, 13, 18),
+  label: text(fonts.semibold, 11, 14, 2),
+} as const;
+
+export const shadows = {
+  glassDrop: '0px 8px 24px -4px #00000047',
+  glassInner: 'inset 0px 1px 1px 0px #ffffff73, inset 0px -1px 6px 0px #ffffff1f',
+  glassInnerStrong: 'inset 0px 1px 1px 0px #ffffff99, inset 0px -1px 6px 0px #ffffff1f',
+  glowDrop: '0px 8px 28px -2px #32d58373',
+  glowInner: 'inset 0px 1px 1px 0px #ffffff8c',
+} as const;

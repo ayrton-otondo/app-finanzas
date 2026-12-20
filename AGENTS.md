@@ -1,0 +1,32 @@
+# Expense app: rules for every agent
+
+Two agents build this project: Gemini (in Antigravity) and Claude (in Claude Code).
+
+## Before you start
+1. Read `docs/PLAN.md` and find the current phase.
+2. Read `docs/HANDOFF.md` to see what the other agent did.
+3. Work only on your phase.
+
+## Stack
+Expo (React Native), TypeScript strict, Expo Router, expo-sqlite, Reanimated.
+Use `npx expo install` for packages so versions match the SDK. Check the versioned docs (https://docs.expo.dev/versions/v58.0.0/) before using an API.
+Checks: `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`.
+
+## Design
+- Source of truth: Figma file `wAAMPOUyFkV1KGGU7SZnY5`. Local copy: `docs/design/`.
+- Colors, spacing, radius and type come from the theme. No hardcoded values in screens or components.
+- Dark mode only. UI text is in Spanish. Default currency is BOB.
+
+## Code
+- Money is stored as integer cents, never as a float.
+- Reuse existing components before creating new ones.
+- No API keys or secrets inside the app or in git.
+
+## Skills
+- Both agents: `impeccable` (design), `emil-design-eng` and `animate-expo` (motion), `expo-*` (framework).
+- `design-taste-frontend` is for a possible landing page. Do not use it for the app.
+
+## Finishing a phase
+1. Type check, lint and tests pass.
+2. Commit.
+3. Add an entry to `docs/HANDOFF.md`: what was done, what was skipped, known problems, next step.
