@@ -162,7 +162,7 @@ export function Home() {
         />
         <PressableScale accessibilityLabel="Agregar movimiento" onPress={() => router.push('/transaction')}>
           <View style={styles.fab}>
-            <Icon name="plus" color={colors.textOnPrimary} />
+            <Icon name="plus" />
           </View>
         </PressableScale>
       </View>

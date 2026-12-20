@@ -12,7 +12,7 @@ export function SettingsRow({ icon, title, subtitle, onPress }: Props) {
     <PressableScale onPress={onPress}>
       <View style={styles.row}>
         <View style={styles.iconWrap}>
-          <Icon name={icon} color={colors.brandPrimary} />
+          <Icon name={icon} />
         </View>
         <View style={styles.text}>
           <Text numberOfLines={1} style={type.body}>
@@ -22,7 +22,7 @@ export function SettingsRow({ icon, title, subtitle, onPress }: Props) {
             {subtitle}
           </Text>
         </View>
-        <Icon name="chevron-right" color={colors.textMuted} />
+        <Icon name="chevron-right" />
       </View>
     </PressableScale>
   );

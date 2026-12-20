@@ -16,6 +16,7 @@ Publish the web version: `./scripts/deploy-web.sh`.
 ## Design
 - Source of truth: Figma file `wAAMPOUyFkV1KGGU7SZnY5`. Local copy: `docs/design/`.
 - Colors, spacing, radius and type come from the theme. No hardcoded values in screens or components.
+- No icon graphics: use emoji through `src/components/icon.tsx`. This replaces the Figma icons (user's decision).
 - Dark mode only. UI text is in Spanish. Default currency is BOB.
 
 ## Code

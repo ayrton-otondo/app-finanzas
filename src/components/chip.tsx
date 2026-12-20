@@ -11,7 +11,7 @@ type Props = { label: string; icon: IconName; selected?: boolean; onPress?: () =
 export function Chip({ label, icon, selected = false, onPress }: Props) {
   const content = (
     <>
-      <Icon name={icon} color={selected ? colors.brandPrimary : colors.textSecondary} />
+      <Icon name={icon} />
       <Text style={[type.body, selected && styles.selectedText]}>{label}</Text>
     </>
   );

@@ -19,7 +19,7 @@ export function TransactionRow({ icon, category, title, tag, amount, onPress }: 
     <PressableScale onPress={onPress}>
       <View style={styles.row}>
         <View style={styles.avatar}>
-          <Icon name={icon} color={colors.brandPrimary} />
+          <Icon name={icon} />
         </View>
         <View style={styles.text}>
           <Text numberOfLines={1} style={[type.caption, styles.muted]}>

@@ -1,14 +1,46 @@
-import { SvgXml } from 'react-native-svg';
+import { StyleSheet, Text } from 'react-native';
 
-import { colors } from '@/theme';
+/** The app uses emoji instead of the Figma icons. The keys are also the values saved in each category. */
+const EMOJI = {
+  plus: '➕',
+  x: '❌',
+  'chevron-down': '🔽',
+  'chevron-right': '▶️',
+  search: '🔍',
+  calendar: '📅',
+  sliders: '⚙️',
+  check: '✅',
+  backspace: '⬅️',
+  hash: '#️⃣',
+  utensils: '🍽️',
+  car: '🚗',
+  home: '🏠',
+  bag: '🛍️',
+  repeat: '🔁',
+  list: '📋',
+  share: '🔗',
+  download: '📥',
+  upload: '📤',
+  target: '🎯',
+  coin: '🪙',
+  moon: '🌙',
+  tag: '🏷️',
+  user: '👤',
+  bell: '🔔',
+  trash: '🗑️',
+  wallet: '👛',
+} as const;
 
-import { iconXml } from './icon-xml';
+export type IconName = keyof typeof EMOJI;
 
-export type IconName = keyof typeof iconXml;
-export const iconNames = Object.keys(iconXml) as IconName[];
-
-type Props = { name: IconName; color?: string; size?: number };
-
-export function Icon({ name, color = colors.textPrimary, size = 24 }: Props) {
-  return <SvgXml xml={iconXml[name]} width={size} height={size} color={color} />;
+export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
+  return (
+    <Text
+      allowFontScaling={false}
+      style={[styles.emoji, { width: size, height: size, lineHeight: size, fontSize: size * 0.8 }]}>
+      {EMOJI[name] ?? EMOJI.bag}
+    </Text>
+  );
 }
+
+const styles = StyleSheet.create({ emoji: { textAlign: 'center' } });

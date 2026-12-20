@@ -29,7 +29,7 @@ export function CategoryBar({ icon, color, value, fill, label, selected = false,
           <View style={{ height, backgroundColor: `${color}59` }} />
         </View>
         <View style={styles.badge}>
-          <Icon name={icon} color={colors.textPrimary} />
+          <Icon name={icon} />
           <Text numberOfLines={1} adjustsFontSizeToFit style={type.captionStrong}>
             {value}
           </Text>

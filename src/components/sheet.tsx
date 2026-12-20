@@ -36,7 +36,7 @@ export function Option({ label, detail, selected, onPress }: { label: string; de
           {label}
         </Text>
         {detail ? <Text style={[type.caption, styles.muted]}>{detail}</Text> : null}
-        {selected ? <Icon name="check" color={colors.brandPrimary} /> : null}
+        {selected ? <Icon name="check" /> : null}
       </View>
     </PressableScale>
   );
