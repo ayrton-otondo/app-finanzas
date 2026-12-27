@@ -19,6 +19,10 @@ Publish the web version: `./scripts/deploy-web.sh`.
 - Interface icons are the Figma icons (`src/components/icon.tsx`). Only category icons are emoji (`src/components/category-icon.tsx`). User's decision.
 - Dark mode only. UI text is in Spanish. Default currency is BOB.
 
+## Motion
+- Curves and the `transition()` helper are in `src/motion.ts`. UI animations stay under 300ms and use ease-out. Respect reduced motion.
+- Do not animate things used all day, such as the keypad or tabs.
+
 ## Code
 - Money is stored as integer cents, never as a float.
 - Reuse existing components before creating new ones.

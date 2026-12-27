@@ -1,6 +1,8 @@
+import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 
 import { Button } from '@/components/button';
 import { Calendar } from '@/components/calendar';
@@ -13,6 +15,7 @@ import { Screen } from '@/components/screen';
 import { Confirm, Field, Option, Sheet } from '@/components/sheet';
 import { newId, useStore } from '@/data/store';
 import type { Frequency, Kind } from '@/data/types';
+import { transition } from '@/motion';
 import { colors, gap, padding, radius, type } from '@/theme';
 import { centsToInput, dayLabel, toCents } from '@/utils/finance';
 
@@ -37,6 +40,9 @@ export function TransactionScreen() {
   const [listId, setListId] = useState(existing?.listId ?? data.settings.currentListId);
   const [sheet, setSheet] = useState<'date' | 'frequency' | 'list' | 'tag' | 'delete' | null>(null);
   const [newTag, setNewTag] = useState('');
+  const reduceMotion = useReducedMotion();
+  const shake = useSharedValue(0);
+  const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.get() }] }));
 
   const categories = data.categories.filter((c) => c.kind === kind);
   // Suggest the category used last time with the same description.
@@ -55,7 +61,15 @@ export function TransactionScreen() {
     });
 
   const save = () => {
-    if (!valid) return;
+    if (!valid) {
+      // The amount is missing: say so with a short shake.
+      if (!reduceMotion) {
+        shake.set(withSequence(withTiming(-8, { duration: 50 }), withTiming(8, { duration: 80 }), withTiming(-5, { duration: 80 }), withTiming(0, { duration: 50 })));
+      }
+      if (process.env.EXPO_OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      return;
+    }
+    if (process.env.EXPO_OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     const entry = { listId, kind, cents, description: description.trim(), categoryId, tags };
     update((d) => {
       const knownTags = [...new Set([...d.tags, ...tags])];
@@ -115,18 +129,21 @@ export function TransactionScreen() {
         style={styles.description}
       />
 
-      <View style={styles.amountRow}>
+      <Animated.View style={[styles.amountRow, shakeStyle]}>
         <View style={styles.toggle}>
+          <Animated.View
+            style={[styles.thumb, { backgroundColor: colors[kind], transform: [{ translateX: kind === 'expense' ? 0 : 52 }] }, transition(['transform', 'backgroundColor'])]}
+          />
           {(['expense', 'income'] as const).map((k) => (
             <PressableScale
               key={k}
               accessibilityLabel={k === 'expense' ? 'Gasto' : 'Ingreso'}
               accessibilityState={{ selected: kind === k }}
               onPress={() => setKind(k)}>
-              <View style={[styles.sign, kind === k && { backgroundColor: colors[k] }]}>
-                <Text style={[type.headline, { color: kind === k ? colors.textOnPrimary : colors.textMuted }]}>
+              <View style={styles.sign}>
+                <Animated.Text style={[type.headline, { color: kind === k ? colors.textOnPrimary : colors.textMuted }, transition(['color'])]}>
                   {k === 'expense' ? '−' : '+'}
-                </Text>
+                </Animated.Text>
               </View>
             </PressableScale>
           ))}
@@ -135,7 +152,7 @@ export function TransactionScreen() {
           {amount || '0'}
         </Text>
         <Text style={[type.body, styles.muted]}>{data.settings.currency}</Text>
-      </View>
+      </Animated.View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         {categories.map((c) => (
@@ -242,6 +259,7 @@ const styles = StyleSheet.create({
     borderColor: colors.borderDefault,
     backgroundColor: colors.glassFill,
   },
+  thumb: { position: 'absolute', top: padding['2xs'], left: padding['2xs'], width: 48, height: 36, borderRadius: radius.full },
   sign: { width: 48, height: 36, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   amount: { flexShrink: 1 },
   muted: { color: colors.textMuted },

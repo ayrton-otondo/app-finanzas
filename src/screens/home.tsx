@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -71,9 +72,10 @@ export function Home() {
             <View style={styles.total}>
               <Text style={[type.caption, styles.muted]}>Total · {periodLabel(period, range)}</Text>
               <View style={styles.amount}>
-                <Text numberOfLines={1} adjustsFontSizeToFit style={type.displayTotal}>
+                {/* A new value fades in, so a change is noticed. */}
+                <Animated.Text key={sum.balance} entering={FadeIn.duration(180)} numberOfLines={1} adjustsFontSizeToFit style={type.displayTotal}>
                   {formatMoney(sum.balance)}
-                </Text>
+                </Animated.Text>
                 <Text style={[type.body, styles.currency]}>{currency}</Text>
               </View>
               <View style={styles.stats}>
@@ -105,8 +107,12 @@ export function Home() {
           </>
         )}
 
-        {groupByDay(visible).map((day) => (
-          <View key={day.date} style={styles.day}>
+        {groupByDay(visible).map((day, index) => (
+          <Animated.View
+            key={day.date}
+            style={styles.day}
+            entering={FadeInDown.duration(220).delay(Math.min(index, 5) * 40)}
+            layout={LinearTransition.duration(200)}>
             <View style={styles.dayHeader}>
               <Text style={[type.caption, styles.muted]}>{dayLabel(day.date, today)}</Text>
               <Text style={[type.caption, styles.muted]}>
@@ -130,7 +136,7 @@ export function Home() {
                 );
               })}
             </Card>
-          </View>
+          </Animated.View>
         ))}
 
         {visible.length === 0 && (

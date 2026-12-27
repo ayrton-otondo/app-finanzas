@@ -2,6 +2,11 @@
 
 Newest entry first.
 
+## Micro animations (Claude)
+- Added: sheets slide and fade, category bars grow from the bottom, chips and stat pills cross-fade, the sign toggle slides, the total fades when it changes, day groups fade in, the amount shakes when saving without one, haptics on save (not on web).
+- Checked in the browser: bar growth, sheet in and out, pill fade. Not checked: feel and haptics on a real phone.
+- Small difference from Figma: a selected chip now has the glass layer fading out, so it looks the same at rest.
+
 ## Full app, first version (Claude)
 - Done: Inicio, Registrar/editar/borrar, all Configuración screens, recurring entries, budgets, CSV export and import. The gallery screen was removed.
 - Storage: one JSON document in AsyncStorage, not SQLite. SQLite on web needs headers that GitHub Pages cannot send.

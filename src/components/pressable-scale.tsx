@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
+import { EASE_OUT } from '@/motion';
+
 type Props = Omit<PressableProps, 'style' | 'children'> & {
   children: React.ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -14,6 +16,7 @@ export function PressableScale({ children, style, onPressIn, onPressOut, ...prop
   return (
     <Pressable
       accessibilityRole="button"
+      hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }}
       {...props}
       style={style}
       onPressIn={(event) => {
@@ -30,7 +33,7 @@ export function PressableScale({ children, style, onPressIn, onPressOut, ...prop
           opacity: pressed && reduceMotion ? 0.7 : 1,
           transitionProperty: ['transform', 'opacity'],
           transitionDuration: 120,
-          transitionTimingFunction: 'ease-out',
+          transitionTimingFunction: EASE_OUT,
         }}>
         {children}
       </Animated.View>

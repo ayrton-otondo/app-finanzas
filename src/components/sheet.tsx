@@ -1,6 +1,10 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
+
+import { EASE_OUT_WORKLET, EASE_SHEET } from '@/motion';
 
 import { colors, gap, padding, radius, type } from '@/theme';
 
@@ -13,16 +17,45 @@ type SheetProps = { visible: boolean; title: string; onClose: () => void; childr
 /** Bottom sheet for pickers, forms and confirmations. */
 export function Sheet({ visible, title, onClose, children }: SheetProps) {
   const insets = useSafeAreaInsets();
+  const reduceMotion = useReducedMotion();
+  // The modal stays mounted until the exit animation ends.
+  const [mounted, setMounted] = useState(visible);
+  const [height, setHeight] = useState(600);
+  const progress = useSharedValue(0);
+  if (visible && !mounted) setMounted(true);
+
+  useEffect(() => {
+    if (visible) {
+      progress.set(withTiming(1, { duration: reduceMotion ? 120 : 300, easing: EASE_SHEET }));
+    } else {
+      progress.set(
+        withTiming(0, { duration: reduceMotion ? 100 : 200, easing: EASE_OUT_WORKLET }, (finished) => {
+          if (finished) scheduleOnRN(setMounted, false);
+        }),
+      );
+    }
+  }, [visible, reduceMotion, progress]);
+
+  const scrimStyle = useAnimatedStyle(() => ({ opacity: progress.get() }));
+  const sheetStyle = useAnimatedStyle(() => ({
+    opacity: reduceMotion ? progress.get() : 1,
+    transform: [{ translateY: reduceMotion ? 0 : (1 - progress.get()) * height }],
+  }));
+
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={process.env.EXPO_OS === 'ios' ? 'padding' : undefined} style={styles.root}>
-        <Pressable accessibilityLabel="Cerrar" style={styles.scrim} onPress={onClose} />
-        <View style={[styles.sheet, { paddingBottom: insets.bottom + padding.md }]}>
+        <Animated.View style={[StyleSheet.absoluteFill, scrimStyle]}>
+          <Pressable accessibilityLabel="Cerrar" style={styles.scrim} onPress={onClose} />
+        </Animated.View>
+        <Animated.View
+          onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+          style={[styles.sheet, { paddingBottom: insets.bottom + padding.md }, sheetStyle]}>
           <Text style={type.headline}>{title}</Text>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.body}>
             {children}
           </ScrollView>
-        </View>
+        </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
   );
