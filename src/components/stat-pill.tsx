@@ -12,7 +12,7 @@ export function StatPill({ kind, value, active = false, onPress }: Props) {
   const name = kind === 'expense' ? 'Gastos' : 'Ingresos';
   return (
     <PressableScale style={styles.grow} onPress={onPress} accessibilityState={{ selected: active }} accessibilityLabel={`${name}: ${value}`}>
-      <Animated.View style={[styles.pill, { backgroundColor: active ? colors.bgSelected : 'transparent' }, transition(['backgroundColor'])]}>
+      <Animated.View style={[styles.pill, { backgroundColor: active ? colors.glassFillStrong : 'transparent' }, transition(['backgroundColor'])]}>
         <View style={styles.name}>
           <View style={[styles.dot, { backgroundColor: colors[kind] }]} />
           <Text style={[type.caption, styles.secondary]}>{name}</Text>
@@ -27,7 +27,7 @@ export function StatPill({ kind, value, active = false, onPress }: Props) {
 
 const styles = StyleSheet.create({
   grow: { flex: 1 },
-  pill: { alignItems: 'center', paddingHorizontal: padding.sm, paddingVertical: padding.xs, borderRadius: radius.md },
+  pill: { alignItems: 'center', paddingHorizontal: padding.sm, paddingVertical: padding.xs, borderRadius: radius.lg - padding['2xs'] },
   name: { flexDirection: 'row', alignItems: 'center', gap: gap.xs },
   secondary: { color: colors.textSecondary },
   dot: { width: 8, height: 8, borderRadius: radius.full },

@@ -6,7 +6,7 @@ Newest entry first.
 - Feedback: toast after saving or deleting (`src/components/toast.tsx`), undo for deletes, and Inicio moves its filters to show a new entry. Leaving the form with changes asks first, also with the back button (`usePreventRemove`).
 - Form: amount first, no preselected category, most used categories first, "Etiqueta" chip, keypad and Guardar fixed at the bottom.
 - Inicio: Saldo, Gastos and Ingresos are written out, period arrows, comparison with the previous period (same number of days when the period is unfinished), lower bars with names sorted by amount.
-- Style: glass only on the round buttons, lighter muted grey, neutral selection.
+- Style: glass only on the round buttons, the pills and the expense/income switches, lighter muted grey, neutral selection.
 - Checked: browser flow test, and that the keypad fits at 375x667 and 320x568. Not checked: a real phone, a screen reader.
 - Known: on short phones the date, frequency and list pills need a small scroll. The category and list forms in Configuración do not ask before discarding.
 - Next: feedback from the user.

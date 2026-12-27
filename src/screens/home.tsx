@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { CategoryBar } from '@/components/category-bar';
+import { GlassSurface } from '@/components/glass-surface';
 import { Icon } from '@/components/icon';
 import { IconButton } from '@/components/icon-button';
 import { Pill } from '@/components/pill';
@@ -125,10 +126,10 @@ export function Home() {
                 </Animated.Text>
                 <Text style={[type.body, styles.currency]}>{currency}</Text>
               </View>
-              <View style={styles.stats}>
+              <GlassSurface borderRadius={radius.lg} style={styles.stats}>
                 <StatPill kind="expense" value={formatShort(sum.expense)} active={kind === 'expense'} onPress={() => toggleKind('expense')} />
                 <StatPill kind="income" value={formatShort(sum.income)} active={kind === 'income'} onPress={() => toggleKind('income')} />
-              </View>
+              </GlassSurface>
               {change && (
                 <Text style={[type.caption, styles.change]}>
                   {barKind === 'expense' ? 'Gastos' : 'Ingresos'}: {change}
@@ -285,8 +286,6 @@ const styles = StyleSheet.create({
     gap: gap['2xs'],
     marginTop: padding.xs,
     padding: padding['2xs'],
-    borderRadius: radius.lg,
-    backgroundColor: colors.bgSurface,
   },
   bars: { flexGrow: 1, justifyContent: 'center', gap: gap['2xs'] },
   day: { gap: gap.xs },

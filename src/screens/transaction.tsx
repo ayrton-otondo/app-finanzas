@@ -7,6 +7,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSeque
 import { Button } from '@/components/button';
 import { Calendar } from '@/components/calendar';
 import { Chip } from '@/components/chip';
+import { GlassSurface } from '@/components/glass-surface';
 import { IconButton } from '@/components/icon-button';
 import { KeypadKey } from '@/components/keypad-key';
 import { Pill } from '@/components/pill';
@@ -157,15 +158,15 @@ export function TransactionScreen() {
       onClose={close}
       header={
         <View style={styles.header}>
-          <View style={styles.toggle}>
+          <GlassSurface borderRadius={radius.full} style={styles.toggle}>
             {(['expense', 'income'] as const).map((k) => (
               <PressableScale key={k} accessibilityState={{ selected: kind === k }} onPress={() => setKind(k)}>
-                <Animated.View style={[styles.kind, { backgroundColor: kind === k ? colors.bgSelected : 'transparent' }, transition(['backgroundColor'])]}>
+                <Animated.View style={[styles.kind, { backgroundColor: kind === k ? colors.glassFillStrong : 'transparent' }, transition(['backgroundColor'])]}>
                   <Text style={[type.body, kind !== k && styles.muted]}>{k === 'expense' ? 'Gasto' : 'Ingreso'}</Text>
                 </Animated.View>
               </PressableScale>
             ))}
-          </View>
+          </GlassSurface>
           {/* Deleting can be undone, so only a recurring entry asks first. */}
           {existing && <IconButton icon="trash" label="Eliminar" onPress={() => (recurrence ? setSheet('delete') : remove(false))} />}
         </View>
@@ -308,7 +309,7 @@ export function TransactionScreen() {
 
 const styles = StyleSheet.create({
   header: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  toggle: { flexDirection: 'row', padding: padding['2xs'], borderRadius: radius.full, backgroundColor: colors.bgSurface },
+  toggle: { flexDirection: 'row', padding: padding['2xs'] },
   kind: { minHeight: 40, justifyContent: 'center', paddingHorizontal: padding.md, borderRadius: radius.full },
   amountBlock: { alignItems: 'center' },
   amountRow: { flexDirection: 'row', alignItems: 'flex-end', gap: gap.xs, maxWidth: '100%' },
