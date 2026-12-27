@@ -41,12 +41,13 @@ export function Settings() {
 
   const importCsv = async () => {
     try {
-      const text = await pickCsv();
-      if (text === null) return;
-      const rows = fromCsv(text);
-      const { added } = importRows(data, rows, newId);
+      const files = await pickCsv();
+      if (!files.length) return;
+      const rows = files.flatMap((file) => fromCsv(file.text, file.name));
+      const { added, lists } = importRows(data, rows, newId);
       update((d) => importRows(d, rows, newId).data);
-      setStatus(`${added} movimientos importados.`);
+      const skipped = rows.length - added;
+      setStatus(`${added} movimientos importados${lists > 1 ? ` en ${lists} listas` : ''}.${skipped ? ` ${skipped} ya estaban.` : ''}`);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'No se pudo importar.');
     }
@@ -68,7 +69,7 @@ export function Settings() {
         {link('list', 'Tus listas', data.lists.length === 1 ? '1 lista' : `${data.lists.length} listas`, '/settings/lists')}
         {link('coin', 'Moneda', data.settings.currency, '/settings/currency')}
         <SettingsRow icon="download" title="Exportar CSV" subtitle="Descarga tus datos" onPress={exportCsv} />
-        <SettingsRow icon="upload" title="Importar CSV" subtitle="Desde un CSV exportado" onPress={importCsv} />
+        <SettingsRow icon="upload" title="Importar CSV" subtitle="De esta app o de MonAI, uno o varios" onPress={importCsv} />
       </Card>
       {status ? (
         <Text accessibilityLiveRegion="polite" style={[type.body, styles.section]}>

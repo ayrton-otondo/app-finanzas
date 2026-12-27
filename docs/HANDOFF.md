@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## Import from MonAI (Claude)
+- "Importar CSV" also reads MonAI exports, several files at once. Each file becomes a list named after it. The sign gives the kind, dates move from UTC to the file's time zone, and category emoji are kept. BOL and BOB are both treated as bolivianos.
+- Importing the same file again adds nothing. After an import, Inicio opens the list with the most new entries.
+- Inicio draws 45 days and then "Ver más"; categories used only in other lists stay out of the bars; the period sheet reaches the oldest entry.
+- MonAI recurrences are imported as plain entries, so they are not created again each month.
+- The user's real files are private. Never commit them: this repository is public.
+
 ## Installable web app (Claude)
 - The user has an iPhone and installs the web version from Safari (Compartir > Agregar a inicio). A native build (Apple Developer account, TestFlight) is for later, when the app scales.
 - `scripts/build-web.sh` builds the web version and runs `scripts/pwa.mjs`, which adds the head tags and writes the service worker from `scripts/sw-template.js`. Manifest and icons are in `public/`. The dev server has no service worker.

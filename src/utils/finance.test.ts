@@ -50,6 +50,15 @@ test('csv round trip and formula protection', () => {
   assert.throws(() => fromCsv('a,b\n1,2'));
 });
 
+test('MonAI export', () => {
+  const header = 'date,purpose,amount,currency,original_amount,original_currency,exchange_rate,category,emoji,creator,creator_name,tags,timezone,id,recurrence_id,recurrence_interval';
+  const text = `${header}\n2026-01-01T01:06:00Z,"Cena, cine",-152.29,BOB,,,,"Salidas",🎉,"x",,"cena;amigos","America/La_Paz","A",,\n2026-01-01T04:00:00Z,"Gym",300.0,BOL,,,,"Cuidado",🧴,"x",,"","America/La_Paz","B",,`;
+  assert.deepEqual(fromCsv(text, 'Gastos mensuales (1).csv'), [
+    { date: '2025-12-31', kind: 'expense', cents: 15229, currency: 'BOB', category: 'Salidas', description: 'Cena, cine', tags: ['#cena', '#amigos'], list: 'Gastos mensuales', emoji: '🎉' },
+    { date: '2026-01-01', kind: 'income', cents: 30000, currency: 'BOL', category: 'Cuidado', description: 'Gym', tags: [], list: 'Gastos mensuales', emoji: '🧴' },
+  ]);
+});
+
 test('compact amounts', () => {
   assert.equal(formatCompact(458107), '4,581.07');
   assert.equal(formatCompact(60002050), '600,021');

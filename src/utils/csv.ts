@@ -9,6 +9,8 @@ export type CsvRow = {
   description: string;
   tags: string[];
   list: string;
+  /** Icon for the category, when the file has one. */
+  emoji?: string;
 };
 
 const HEADER = ['fecha', 'tipo', 'monto', 'moneda', 'categoria', 'descripcion', 'etiquetas', 'lista'];
@@ -61,10 +63,44 @@ const split = (text: string) => {
   return rows;
 };
 
-/** Reads a CSV made by toCsv. Throws an Error with a message for the user. */
-export const fromCsv = (text: string): CsvRow[] => {
+/** Day of an instant in a time zone, as YYYY-MM-DD. */
+const localDay = (instant: string, timeZone: string) => {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(instant));
+  const part = (type: string) => parts.find((p) => p.type === type)?.value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+};
+
+/** Rows of a MonAI export. The sign of the amount gives the kind, and each file is one list. */
+const fromMonai = (header: string[], rows: string[][], list: string): CsvRow[] =>
+  rows
+    .filter((r) => r.some(Boolean))
+    .map((r, i) => {
+      const cell = (name: string) => r[header.indexOf(name)] ?? '';
+      const amount = cell('amount');
+      if (!/^-?\d+(\.\d+)?$/.test(amount) || Number.isNaN(Date.parse(cell('date')))) {
+        throw new Error(`La fila ${i + 2} de ${list} tiene una fecha o un monto no válido.`);
+      }
+      return {
+        date: localDay(cell('date'), cell('timezone') || 'UTC'),
+        kind: amount.startsWith('-') ? 'expense' : 'income',
+        cents: Math.round(Math.abs(Number(amount)) * 100),
+        currency: cell('currency'),
+        category: cell('category'),
+        description: cell('purpose'),
+        tags: cell('tags').split(';').filter(Boolean).map((tag) => `#${tag.trim()}`),
+        list,
+        emoji: cell('emoji') || undefined,
+      };
+    });
+
+/** "Gastos mensuales (1).csv" -> "Gastos mensuales" */
+const listName = (file: string) => file.normalize('NFC').replace(/\.csv$/i, '').replace(/ ?\(\d+\)$/, '').trim() || 'Importados';
+
+/** Reads a CSV made by toCsv or by the MonAI app. Throws an Error with a message for the user. */
+export const fromCsv = (text: string, fileName = ''): CsvRow[] => {
   const [header, ...rows] = split(text.replace(/^\uFEFF/, ''));
-  if (header?.join(',') !== HEADER.join(',')) throw new Error('El archivo no es un CSV exportado por esta app.');
+  if (['date', 'purpose', 'amount', 'category', 'timezone'].every((name) => header?.includes(name))) return fromMonai(header, rows, listName(fileName));
+  if (header?.join(',') !== HEADER.join(',')) throw new Error('No reconozco el formato de ese archivo.');
   const unescape = (value: string) => value.replace(/^'(?=[=+\-@\t\r])/, '');
   return rows
     .filter((r) => r.some(Boolean))

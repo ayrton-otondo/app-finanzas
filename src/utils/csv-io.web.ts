@@ -16,8 +16,8 @@ export async function saveCsv(name: string, content: string) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-/** Returns null when the user cancels. */
+/** The chosen files. Empty when the user cancels. */
 export async function pickCsv() {
-  const result = await DocumentPicker.getDocumentAsync({ type: ['.csv', 'text/csv', 'text/plain'], base64: false });
-  return result.canceled ? null : (result.assets[0].file?.text() ?? null);
+  const result = await DocumentPicker.getDocumentAsync({ type: ['.csv', 'text/csv', 'text/plain'], base64: false, multiple: true });
+  return Promise.all((result.assets ?? []).map(async (asset) => ({ name: asset.name, text: (await asset.file?.text()) ?? '' })));
 }

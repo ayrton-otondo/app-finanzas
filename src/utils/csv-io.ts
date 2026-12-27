@@ -9,8 +9,8 @@ export async function saveCsv(name: string, content: string) {
   await Sharing.shareAsync(file.uri, { mimeType: 'text/csv', UTI: 'public.comma-separated-values-text' });
 }
 
-/** Returns null when the user cancels. */
+/** The chosen files. Empty when the user cancels. */
 export async function pickCsv() {
-  const result = await DocumentPicker.getDocumentAsync({ type: ['text/csv', 'text/comma-separated-values', 'text/plain'] });
-  return result.canceled ? null : new File(result.assets[0].uri).text();
+  const result = await DocumentPicker.getDocumentAsync({ type: ['text/csv', 'text/comma-separated-values', 'text/plain'], multiple: true });
+  return Promise.all((result.assets ?? []).map(async (asset) => ({ name: asset.name, text: await new File(asset.uri).text() })));
 }

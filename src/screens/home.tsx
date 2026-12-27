@@ -36,6 +36,9 @@ import {
   totals,
 } from '@/utils/finance';
 
+/** Days drawn at first, and added by each "Ver más". A year or a search can match over a thousand entries. */
+const DAYS_SHOWN = 45;
+
 const PERIOD_NAME = { week: 'de la semana', month: 'del mes', year: 'del año' };
 
 export function Home() {
@@ -45,6 +48,7 @@ export function Home() {
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [offset, setOffset] = useState(0);
   const [search, setSearch] = useState<string | null>(null);
+  const [days, setDays] = useState(DAYS_SHOWN);
   const [sheet, setSheet] = useState<'list' | 'period' | null>(null);
 
   const { period, currency, currentListId, monthStartDay } = data.settings;
@@ -68,8 +72,10 @@ export function Home() {
   const sum = totals(inPeriod);
   const barKind: Kind = kind ?? 'expense';
   const spentBy = (id: string) => inPeriod.filter((t) => t.categoryId === id).reduce((total, t) => total + t.cents, 0);
+  const usedHere = new Set(all.map((t) => t.categoryId));
   const bars = data.categories
-    .filter((c) => c.kind === barKind)
+    // Categories used only in other lists stay out.
+    .filter((c) => c.kind === barKind && usedHere.has(c.id))
     .map((category) => ({ category, spent: spentBy(category.id) }))
     .sort((a, b) => b.spent - a.spent);
   const highest = bars[0]?.spent ?? 0;
@@ -81,6 +87,9 @@ export function Home() {
     ? all.filter((t) => [t.description, byId.get(t.categoryId)?.name, ...t.tags].join(' ').toLowerCase().includes(query))
     : inPeriod.filter((t) => (!kind || t.kind === kind) && (!categoryId || t.categoryId === categoryId));
 
+  const grouped = groupByDay(visible);
+  const oldest = all.reduce((min, t) => (t.date < min ? t.date : min), today);
+  const periodsBack = Math.max(12, -periodOffset(period, today, oldest, monthStartDay));
   const symbol = currencySymbol(currency);
   const toggleKind = (next: Kind) => {
     setKind(kind === next ? null : next);
@@ -163,7 +172,7 @@ export function Home() {
           </>
         )}
 
-        {groupByDay(visible).map((day, index) => (
+        {grouped.slice(0, days).map((day, index) => (
           <Animated.View
             key={day.date}
             style={styles.day}
@@ -195,6 +204,8 @@ export function Home() {
             </Card>
           </Animated.View>
         ))}
+
+        {grouped.length > days && <Button label="Ver más" variant="secondary" onPress={() => setDays(days + DAYS_SHOWN)} />}
 
         {visible.length === 0 && (
           <View style={styles.empty}>
@@ -252,7 +263,7 @@ export function Home() {
         />
       </Sheet>
       <Sheet visible={sheet === 'period'} title="Período" onClose={() => setSheet(null)}>
-        {Array.from({ length: 13 }, (_, i) => 1 - i).map((o) => (
+        {Array.from({ length: periodsBack + 2 }, (_, i) => 1 - i).map((o) => (
           <Option
             key={o}
             label={periodLabel(period, periodRange(period, today, o, monthStartDay))}
