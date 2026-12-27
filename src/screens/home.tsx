@@ -102,7 +102,7 @@ export function Home() {
     <Background>
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + screenMargin.top, paddingBottom: insets.bottom + 120 }]}>
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + screenMargin.top, paddingBottom: insets.bottom + screenMargin.bottom + 104 }]}>
         <View style={styles.topBar}>
           <View style={styles.listPill}>
             <Pill label={list.name} onPress={() => setSheet('list')} />
@@ -230,7 +230,7 @@ export function Home() {
         locations={[0, 0.55, 1]}
         style={styles.fade}
       />
-      <View style={[styles.actions, { bottom: insets.bottom + padding.md }]}>
+      <View style={[styles.actions, { bottom: insets.bottom + screenMargin.bottom }]}>
         <IconButton
           icon={search === null ? 'search' : 'x'}
           label={search === null ? 'Buscar' : 'Cerrar búsqueda'}
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   muted: { color: colors.textMuted },
   empty: { gap: gap.md, paddingVertical: padding.md },
   emptyText: { color: colors.textSecondary, textAlign: 'center' },
-  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, pointerEvents: 'none' },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 166, pointerEvents: 'none' },
   actions: {
     position: 'absolute',
     left: screenMargin.side,

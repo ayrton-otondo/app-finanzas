@@ -81,7 +81,7 @@ export function TransactionScreen() {
   const valid = cents > 0 && !!categoryId;
 
   // The keypad always fits: its keys shrink on short screens.
-  const keyHeight = Math.max(44, Math.min(60, Math.floor((windowHeight - insets.top - insets.bottom - 500) / 5)));
+  const keyHeight = Math.max(44, Math.min(60, Math.floor((windowHeight - insets.top - insets.bottom - 512) / 5)));
 
   const press = (key: string) => {
     if (missing === 'amount') setMissing(null);

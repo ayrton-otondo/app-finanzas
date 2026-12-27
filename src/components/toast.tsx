@@ -35,7 +35,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <Context value={{ notice, notify: setNotice }}>
       {children}
       {notice && (
-        <View style={[styles.position, { bottom: insets.bottom + padding.md + 48 + padding.md }]}>
+        <View style={[styles.position, { bottom: insets.bottom + screenMargin.bottom + 48 + padding.md }]}>
           <Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(140)} accessibilityLiveRegion="polite" role="status" style={styles.toast}>
             <Text style={type.body}>{notice.text}</Text>
             {notice.undo && (

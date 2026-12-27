@@ -6,7 +6,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { EASE_OUT_WORKLET, EASE_SHEET } from '@/motion';
 
-import { colors, gap, padding, radius, type } from '@/theme';
+import { colors, gap, padding, radius, screenMargin, type } from '@/theme';
 
 import { Button } from './button';
 import { Icon } from './icon';
@@ -50,7 +50,7 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
         </Animated.View>
         <Animated.View
           onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
-          style={[styles.sheet, { paddingBottom: insets.bottom + padding.md }, sheetStyle]}>
+          style={[styles.sheet, { paddingBottom: insets.bottom + screenMargin.footer }, sheetStyle]}>
           <Text style={type.headline}>{title}</Text>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.body}>
             {children}

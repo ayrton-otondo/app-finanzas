@@ -41,7 +41,7 @@ export function Screen({ title, header, footer, onClose, children }: ScreenProps
       <ScrollView
         style={styles.scroll}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + screenMargin.top, paddingBottom: footer ? padding.sm : insets.bottom + padding.xl }]}>
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + screenMargin.top, paddingBottom: footer ? padding.sm : insets.bottom + screenMargin.bottom }]}>
         <View style={styles.header}>
           {/* First word in medium, the rest in light. */}
           {header ?? (
@@ -54,7 +54,7 @@ export function Screen({ title, header, footer, onClose, children }: ScreenProps
         </View>
         {children}
       </ScrollView>
-      {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + padding.sm }]}>{footer}</View> : null}
+      {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + screenMargin.footer }]}>{footer}</View> : null}
     </Background>
   );
 }

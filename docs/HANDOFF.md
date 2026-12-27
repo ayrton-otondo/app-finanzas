@@ -4,6 +4,7 @@ Newest entry first.
 
 ## Wider screen margins (Claude)
 - `screenMargin` in the theme: 24 at the sides (was 16) and 20 above (was 8), on every screen, the bottom buttons and the toast.
+- Below: 32 under the floating buttons (was 16), 24 under Guardar (was 12) and under sheets (was 16), all on top of the safe area.
 
 ## Rounded bars and smaller decimals (Claude)
 - `CategoryBar`: all corners rounded; emoji and amount stay at the foot while the bar grows behind them.
