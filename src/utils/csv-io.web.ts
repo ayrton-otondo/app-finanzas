@@ -1,20 +1,23 @@
+import * as DocumentPicker from 'expo-document-picker';
+
+/** Opens the share sheet on phones (Save to Files, Mail…) and downloads the file elsewhere. */
 export async function saveCsv(name: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
+  const file = new File([content], name, { type: 'text/csv' });
+  const phone = window.matchMedia('(pointer: coarse)').matches;
+  if (phone && navigator.canShare?.({ files: [file] })) {
+    await navigator.share({ files: [file] });
+    return;
+  }
+  const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 /** Returns null when the user cancels. */
-export function pickCsv() {
-  return new Promise<string | null>((resolve) => {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.csv,text/csv';
-    input.onchange = () => resolve(input.files?.[0]?.text() ?? null);
-    input.oncancel = () => resolve(null);
-    input.click();
-  });
+export async function pickCsv() {
+  const result = await DocumentPicker.getDocumentAsync({ type: ['.csv', 'text/csv', 'text/plain'], base64: false });
+  return result.canceled ? null : (result.assets[0].file?.text() ?? null);
 }

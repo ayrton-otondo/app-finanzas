@@ -3,9 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
-npx expo export --platform web --clear --output-dir "$out"
-cp "$out/index.html" "$out/404.html" # lets GitHub Pages open inner routes
-touch "$out/.nojekyll"
+./scripts/build-web.sh "$out"
 url=$(git remote get-url origin)
 cd "$out"
 git init -q -b gh-pages

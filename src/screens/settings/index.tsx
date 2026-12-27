@@ -33,7 +33,8 @@ export function Settings() {
     try {
       await saveCsv(`gastos-${today}.csv`, toCsv(rows));
       setStatus(`${rows.length} movimientos exportados.`);
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return; // the user closed the share sheet
       setStatus('No se pudo exportar.');
     }
   };

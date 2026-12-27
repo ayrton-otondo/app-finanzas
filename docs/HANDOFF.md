@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## Installable web app (Claude)
+- The user has an iPhone and installs the web version from Safari (Compartir > Agregar a inicio). A native build (Apple Developer account, TestFlight) is for later, when the app scales.
+- `scripts/build-web.sh` builds the web version and runs `scripts/pwa.mjs`, which adds the head tags and writes the service worker from `scripts/sw-template.js`. Manifest and icons are in `public/`. The dev server has no service worker.
+- Updates: each open asks the network for the newest page (3 seconds at most, then the saved one). Data stays in the phone, separate from Safari.
+- New app icon (three bars) in place of the Expo one; `assets/expo.icon` was removed.
+- Fixed: CSV export and import did not work on the web (`src/utils/csv-io.web.ts`).
+- Checked in Chrome: installable, opens offline, updates, CSV both ways, main flow. Not checked: a real iPhone.
+
 ## UX review, stages 1 to 3, and flat surfaces (Claude)
 - Feedback: toast after saving or deleting (`src/components/toast.tsx`), undo for deletes, and Inicio moves its filters to show a new entry. Leaving the form with changes asks first, also with the back button (`usePreventRemove`).
 - Form: amount first, no preselected category, most used categories first, "Etiqueta" chip, keypad and Guardar fixed at the bottom.

@@ -8,8 +8,10 @@
     "scheme": "appfinanzas",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0a0c0e",
-    "ios": {
-      "icon": "./assets/expo.icon"
+    "web": {
+      "name": "Gastos",
+      "lang": "es",
+      "favicon": "./assets/images/favicon.png"
     },
     "android": {
       "adaptiveIcon": {
