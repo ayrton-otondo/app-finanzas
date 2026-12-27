@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, gap, padding, type } from '@/theme';
 
+import { Amount } from './amount';
 import { CategoryIcon } from './category-icon';
 import { PressableScale } from './pressable-scale';
 
@@ -36,7 +37,9 @@ export function TransactionRow({ icon, category, title, tag, amount, income, onP
             </Text>
           ) : null}
         </View>
-        <Text style={[type.body, income && styles.income]}>{amount}</Text>
+        <Text style={[type.body, income && styles.income]}>
+          <Amount value={amount} style={type.body} />
+        </Text>
       </View>
     </PressableScale>
   );

@@ -17,8 +17,9 @@ Publish the web version: `./scripts/deploy-web.sh`.
 - Source of truth: Figma file `wAAMPOUyFkV1KGGU7SZnY5`. Local copy: `docs/design/`.
 - Colors, spacing, radius and type come from the theme. No hardcoded values in screens or components.
 - Interface icons (`src/components/icon.tsx`): Hugeicons free set, stroke 1.5, for the ones the user chose (chevron down, calendar, search, settings); Figma icons for the rest. Import each Hugeicon by its own path. Only category icons are emoji (`src/components/category-icon.tsx`). User's decision.
-- Categories have no colors. In the Inicio bars the emoji goes inside the bar with the amount under it, no category name, and no container around the bar. Bar height compares categories with each other. User's decision.
+- Categories have no colors. In the Inicio bars all corners are rounded, the emoji and the amount under it sit at the foot of the bar, no category name, and no container around the bar. Bar height compares categories with each other. User's decision.
 - Glass is only for the main controls: `IconButton`, `Pill` (list, date, frequency) and the expense/income switches; the green primary buttons keep their glow. Cards, chips, keypad and fields are flat. Bars are dark grey. User's decision.
+- Amounts show their decimals smaller than the whole part (`src/components/amount.tsx`). User's decision.
 - Green is only for the main action and income. Selection uses `colors.bgSelected`.
 - Dark mode only. UI text is in Spanish. Default currency is BOB.
 

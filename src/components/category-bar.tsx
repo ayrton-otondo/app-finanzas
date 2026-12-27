@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { transition } from '@/motion';
 import { colors, fitNumber, gap, padding, radius, type } from '@/theme';
 
+import { Amount } from './amount';
 import { CategoryIcon } from './category-icon';
 import { PressableScale } from './pressable-scale';
 
 type Props = {
   /** Category emoji. */
   icon: string;
-  /** Short value shown inside the bar, under the emoji. */
+  /** Short value shown at the foot of the bar, under the emoji. */
   value: string;
   /** Exact value, for screen readers. */
   fullValue: string;
@@ -42,43 +43,36 @@ export function CategoryBar({ icon, value, fullValue, level, label, empty, warni
     return () => cancelAnimationFrame(id);
   }, []);
   const height = MIN_HEIGHT + (shown ? Math.max(0, Math.min(level, 1)) * (HEIGHT - MIN_HEIGHT) : 0);
+  const text = fitNumber(type.captionStrong, value, 8);
   return (
     <PressableScale
       accessibilityLabel={`${label}: ${fullValue}${warning ? ', cerca o por encima del presupuesto' : ''}`}
       accessibilityState={{ selected }}
       onPress={onPress}>
       <Animated.View style={[styles.column, { opacity: dimmed ? 0.45 : 1 }, transition(['opacity'])]}>
-        <View style={styles.clip}>
-          <Animated.View
-            style={[styles.bar, selected && styles.barSelected, { transform: [{ translateY: HEIGHT - height }] }, reduceMotion ? null : transition(['transform'], 350)]}>
-            <CategoryIcon value={icon} size={24} />
-            <Text
-              numberOfLines={1}
-              style={[fitNumber(type.captionStrong, value, 8), styles.center, empty && !selected && styles.muted, warning && styles.warning]}>
-              {value}
-            </Text>
-          </Animated.View>
-        </View>
+        {/* Out of the flow and without children, so its height can animate. */}
+        <Animated.View style={[styles.bar, selected && styles.barSelected, { height }, reduceMotion ? null : transition(['height'], 350)]} />
+        <CategoryIcon value={icon} size={24} />
+        <Text numberOfLines={1} style={[text, styles.center, empty && !selected && styles.muted, warning && styles.warning]}>
+          <Amount value={value} style={text} />
+        </Text>
       </Animated.View>
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  column: { width: 80 },
-  clip: { overflow: 'hidden' },
+  column: {
+    width: 72,
+    height: HEIGHT,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: gap['2xs'],
+    paddingBottom: padding.xs,
+  },
   center: { textAlign: 'center' },
   muted: { color: colors.textMuted },
   warning: { color: colors.warning },
-  bar: {
-    height: HEIGHT,
-    alignItems: 'center',
-    gap: gap['2xs'],
-    paddingTop: padding.xs,
-    marginHorizontal: padding['2xs'],
-    borderTopLeftRadius: radius.xs,
-    borderTopRightRadius: radius.xs,
-    backgroundColor: colors.bar,
-  },
+  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, borderRadius: radius.md, backgroundColor: colors.bar },
   barSelected: { backgroundColor: colors.barSelected },
 });

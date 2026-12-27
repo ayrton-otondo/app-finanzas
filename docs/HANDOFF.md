@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## Rounded bars and smaller decimals (Claude)
+- `CategoryBar`: all corners rounded; emoji and amount stay at the foot while the bar grows behind them.
+- `Amount` draws smaller decimals in the balance, the switch, the bars, the lists and the form. Sentences in Configuración keep normal decimals.
+
 ## Emoji and amount inside the bars (Claude)
 - `CategoryBar`: no name text, emoji inside the bar and the amount under it. The name is still in the accessibility label.
 - Bars go from 60 to 144 px so both always fit. The 60 px base means heights show the order and the gap, not exact proportions.

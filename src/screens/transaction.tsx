@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 
+import { Amount } from '@/components/amount';
 import { Button } from '@/components/button';
 import { Calendar } from '@/components/calendar';
 import { Chip } from '@/components/chip';
@@ -74,6 +75,7 @@ export function TransactionScreen() {
     : undefined;
   const categoryId = categories.find((c) => c.id === picked)?.id ?? categories.find((c) => c.id === previous?.categoryId)?.id;
   const cents = toCents(amount);
+  const amountText = fitNumber(type.displayTotal, amount || '0', 9);
   const valid = cents > 0 && !!categoryId;
 
   // The keypad always fits: its keys shrink on short screens.
@@ -190,8 +192,8 @@ export function TransactionScreen() {
       }>
       <Animated.View style={[styles.amountBlock, shakeStyle]}>
         <View style={styles.amountRow}>
-          <Text numberOfLines={1} style={[fitNumber(type.displayTotal, amount || '0', 9), { color: colors[kind] }]}>
-            {amount || '0'}
+          <Text numberOfLines={1} style={[amountText, { color: colors[kind] }]}>
+            <Amount value={amount || '0'} style={amountText} />
           </Text>
           <Text style={[type.body, styles.currency]}>{data.settings.currency}</Text>
         </View>

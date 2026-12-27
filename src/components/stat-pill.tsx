@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 import { transition } from '@/motion';
 import { colors, fitNumber, gap, padding, radius, type } from '@/theme';
 
+import { Amount } from './amount';
 import { GlassThumb } from './glass-thumb';
 import { PressableScale } from './pressable-scale';
 
@@ -11,6 +12,7 @@ type Props = { kind: 'expense' | 'income'; value: string; active?: boolean; onPr
 
 /** One side of the switch in Inicio. The dot gives the kind; screen readers get its name. */
 export function StatPill({ kind, value, active = false, onPress }: Props) {
+  const text = fitNumber(type.body, value, 13);
   return (
     <PressableScale
       style={styles.shrink}
@@ -22,8 +24,8 @@ export function StatPill({ kind, value, active = false, onPress }: Props) {
         <View style={[styles.dot, { backgroundColor: colors[kind] }]} />
         <Animated.Text
           numberOfLines={1}
-          style={[fitNumber(type.body, value, 13), { color: active ? colors.textPrimary : colors.textSecondary }, transition(['color'])]}>
-          {value}
+          style={[text, { color: active ? colors.textPrimary : colors.textSecondary }, transition(['color'])]}>
+          <Amount value={value} style={text} />
         </Animated.Text>
       </View>
     </PressableScale>

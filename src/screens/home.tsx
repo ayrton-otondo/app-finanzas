@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
+import { Amount } from '@/components/amount';
 import { CategoryBar } from '@/components/category-bar';
 import { GlassSurface } from '@/components/glass-surface';
 import { Icon } from '@/components/icon';
@@ -79,6 +80,7 @@ export function Home() {
     .map((category) => ({ category, spent: spentBy(category.id) }))
     .sort((a, b) => b.spent - a.spent);
   const highest = bars[0]?.spent ?? 0;
+  const balanceText = fitNumber(type.displayTotal, formatMoney(sum.balance), 10);
   const change = comparison(all, barKind, period, today, offset, monthStartDay);
   const byId = new Map(data.categories.map((c) => [c.id, c]));
 
@@ -130,8 +132,8 @@ export function Home() {
               <Text style={[type.caption, styles.muted]}>Saldo {PERIOD_NAME[period]}</Text>
               <View style={styles.amount}>
                 {/* A new value fades in, so a change is noticed. */}
-                <Animated.Text key={sum.balance} entering={FadeIn.duration(180)} numberOfLines={1} adjustsFontSizeToFit style={fitNumber(type.displayTotal, formatMoney(sum.balance), 10)}>
-                  {formatMoney(sum.balance)}
+                <Animated.Text key={sum.balance} entering={FadeIn.duration(180)} numberOfLines={1} adjustsFontSizeToFit style={balanceText}>
+                  <Amount value={formatMoney(sum.balance)} style={balanceText} />
                 </Animated.Text>
                 <Text style={[type.body, styles.currency]}>{currency}</Text>
               </View>
@@ -182,7 +184,7 @@ export function Home() {
               <Text style={[type.caption, styles.muted]}>{dayLabel(day.date, today)}</Text>
               <Text style={[type.caption, styles.muted]}>
                 {day.total < 0 ? '-' : ''}
-                {symbol} {formatMoney(Math.abs(day.total))}
+                {symbol} <Amount value={formatMoney(Math.abs(day.total))} style={type.caption} />
               </Text>
             </View>
             <Card>
@@ -298,7 +300,7 @@ const styles = StyleSheet.create({
     marginTop: padding.xs,
     padding: padding['2xs'],
   },
-  bars: { flexGrow: 1, justifyContent: 'center', gap: gap['2xs'] },
+  bars: { flexGrow: 1, justifyContent: 'center', gap: gap.xs },
   day: { gap: gap.xs },
   dayHeader: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: padding.xs },
   muted: { color: colors.textMuted },
