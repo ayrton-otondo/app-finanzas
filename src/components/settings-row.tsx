@@ -2,17 +2,19 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, gap, padding, radius, type } from '@/theme';
 
+import { CategoryIcon } from './category-icon';
 import { Icon, type IconName } from './icon';
 import { PressableScale } from './pressable-scale';
 
-type Props = { icon: IconName; title: string; subtitle: string; onPress?: () => void };
+/** Pass `emoji` for a category row or `icon` for the rest. */
+type Props = { icon?: IconName; emoji?: string; title: string; subtitle: string; onPress?: () => void };
 
-export function SettingsRow({ icon, title, subtitle, onPress }: Props) {
+export function SettingsRow({ icon, emoji, title, subtitle, onPress }: Props) {
   return (
     <PressableScale onPress={onPress}>
       <View style={styles.row}>
         <View style={styles.iconWrap}>
-          <Icon name={icon} />
+          {emoji ? <CategoryIcon value={emoji} /> : icon ? <Icon name={icon} color={colors.brandPrimary} /> : null}
         </View>
         <View style={styles.text}>
           <Text numberOfLines={1} style={type.body}>
@@ -22,7 +24,7 @@ export function SettingsRow({ icon, title, subtitle, onPress }: Props) {
             {subtitle}
           </Text>
         </View>
-        <Icon name="chevron-right" />
+        <Icon name="chevron-right" color={colors.textMuted} />
       </View>
     </PressableScale>
   );

@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { CategoryBar } from '@/components/category-bar';
-import { Icon, type IconName } from '@/components/icon';
+import { Icon } from '@/components/icon';
 import { IconButton } from '@/components/icon-button';
 import { Pill } from '@/components/pill';
 import { PressableScale } from '@/components/pressable-scale';
@@ -90,7 +90,7 @@ export function Home() {
                 return (
                   <CategoryBar
                     key={c.id}
-                    icon={c.icon as IconName}
+                    icon={c.icon}
                     label={c.name}
                     // Warning color from 80% of the budget.
                     color={budget && fill >= 0.8 ? colors.warning : c.color}
@@ -120,7 +120,7 @@ export function Home() {
                 return (
                   <TransactionRow
                     key={t.id}
-                    icon={(category?.icon ?? 'bag') as IconName}
+                    icon={category?.icon ?? '🛍️'}
                     category={category?.name ?? 'Sin categoría'}
                     title={t.description || category?.name || 'Movimiento'}
                     tag={t.tags.join(' ')}
@@ -162,7 +162,7 @@ export function Home() {
         />
         <PressableScale accessibilityLabel="Agregar movimiento" onPress={() => router.push('/transaction')}>
           <View style={styles.fab}>
-            <Icon name="plus" />
+            <Icon name="plus" color={colors.textOnPrimary} />
           </View>
         </PressableScale>
       </View>

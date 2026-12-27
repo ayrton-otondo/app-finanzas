@@ -2,11 +2,12 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, gap, padding, radius, type } from '@/theme';
 
-import { Icon, type IconName } from './icon';
+import { CategoryIcon } from './category-icon';
 import { PressableScale } from './pressable-scale';
 
 type Props = {
-  icon: IconName;
+  /** Category emoji. */
+  icon: string;
   category: string;
   title: string;
   tag?: string;
@@ -19,7 +20,7 @@ export function TransactionRow({ icon, category, title, tag, amount, onPress }: 
     <PressableScale onPress={onPress}>
       <View style={styles.row}>
         <View style={styles.avatar}>
-          <Icon name={icon} />
+          <CategoryIcon value={icon} />
         </View>
         <View style={styles.text}>
           <Text numberOfLines={1} style={[type.caption, styles.muted]}>

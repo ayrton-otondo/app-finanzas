@@ -20,7 +20,7 @@ export function importRows(data: Data, rows: CsvRow[], newId: () => string) {
     if (!list) lists.push((list = { id: newId(), name: row.list || 'Importados' }));
     let category = categories.find((c) => c.name === row.category && c.kind === row.kind);
     if (!category) {
-      category = { id: newId(), name: row.category || 'Importados', icon: 'bag', color: categoryColors[categories.length % categoryColors.length], kind: row.kind };
+      category = { id: newId(), name: row.category || 'Importados', icon: '🛍️', color: categoryColors[categories.length % categoryColors.length], kind: row.kind };
       categories.push(category);
     }
     const entry = { id: newId(), listId: list.id, kind: row.kind, cents: row.cents, description: row.description, categoryId: category.id, tags: row.tags, date: row.date };

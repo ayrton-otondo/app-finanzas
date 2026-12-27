@@ -3,7 +3,6 @@ import { StyleSheet, Text } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
-import type { IconName } from '@/components/icon';
 import { Screen } from '@/components/screen';
 import { SettingsRow } from '@/components/settings-row';
 import { Field, Sheet } from '@/components/sheet';
@@ -48,7 +47,7 @@ export function Budgets() {
             return (
               <SettingsRow
                 key={c.id}
-                icon={c.icon as IconName}
+                emoji={c.icon}
                 title={c.name}
                 subtitle={detail}
                 onPress={() => {

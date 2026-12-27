@@ -5,7 +5,6 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button } from '@/components/button';
 import { Calendar } from '@/components/calendar';
 import { Chip } from '@/components/chip';
-import type { IconName } from '@/components/icon';
 import { IconButton } from '@/components/icon-button';
 import { KeypadKey } from '@/components/keypad-key';
 import { Pill } from '@/components/pill';
@@ -140,7 +139,7 @@ export function TransactionScreen() {
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         {categories.map((c) => (
-          <Chip key={c.id} icon={c.icon as IconName} label={c.name} selected={c.id === categoryId} onPress={() => setPicked(c.id)} />
+          <Chip key={c.id} emoji={c.icon} label={c.name} selected={c.id === categoryId} onPress={() => setPicked(c.id)} />
         ))}
       </ScrollView>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>

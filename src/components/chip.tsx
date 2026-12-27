@@ -3,15 +3,17 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, gap, padding, radius, type } from '@/theme';
 
 import { GlassSurface } from './glass-surface';
+import { CategoryIcon } from './category-icon';
 import { Icon, type IconName } from './icon';
 import { PressableScale } from './pressable-scale';
 
-type Props = { label: string; icon: IconName; selected?: boolean; onPress?: () => void };
+/** Pass `emoji` for a category or `icon` for anything else, such as a tag. */
+type Props = { label: string; icon?: IconName; emoji?: string; selected?: boolean; onPress?: () => void };
 
-export function Chip({ label, icon, selected = false, onPress }: Props) {
+export function Chip({ label, icon, emoji, selected = false, onPress }: Props) {
   const content = (
     <>
-      <Icon name={icon} />
+      {emoji ? <CategoryIcon value={emoji} /> : icon ? <Icon name={icon} color={selected ? colors.brandPrimary : colors.textSecondary} /> : null}
       <Text style={[type.body, selected && styles.selectedText]}>{label}</Text>
     </>
   );

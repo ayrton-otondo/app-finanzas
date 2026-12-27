@@ -1,13 +1,14 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, gap, radius, type } from '@/theme';
+import { gap, radius, type } from '@/theme';
 
 import { GlassSurface } from './glass-surface';
-import { Icon, type IconName } from './icon';
+import { CategoryIcon } from './category-icon';
 import { PressableScale } from './pressable-scale';
 
 type Props = {
-  icon: IconName;
+  /** Category emoji. */
+  icon: string;
   color: string;
   value: string;
   /** Filled part of the bar, from 0 to 1. */
@@ -29,7 +30,7 @@ export function CategoryBar({ icon, color, value, fill, label, selected = false,
           <View style={{ height, backgroundColor: `${color}59` }} />
         </View>
         <View style={styles.badge}>
-          <Icon name={icon} />
+          <CategoryIcon value={icon} />
           <Text numberOfLines={1} adjustsFontSizeToFit style={type.captionStrong}>
             {value}
           </Text>

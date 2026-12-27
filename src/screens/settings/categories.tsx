@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
-import { Icon, type IconName } from '@/components/icon';
+import { CATEGORY_EMOJI, CategoryIcon } from '@/components/category-icon';
 import { PressableScale } from '@/components/pressable-scale';
 import { Screen } from '@/components/screen';
 import { SettingsRow } from '@/components/settings-row';
@@ -12,8 +12,6 @@ import { newId, useStore } from '@/data/store';
 import type { Category } from '@/data/types';
 import { close } from '@/screens/transaction';
 import { categoryColors, colors, gap, radius, type } from '@/theme';
-
-const ICONS: IconName[] = ['utensils', 'home', 'car', 'bag', 'wallet', 'coin', 'tag', 'user', 'bell', 'moon', 'calendar', 'repeat'];
 
 export function Categories() {
   const { data, update } = useStore();
@@ -63,12 +61,12 @@ export function Categories() {
             {data.categories
               .filter((c) => c.kind === kind)
               .map((c) => (
-                <SettingsRow key={c.id} icon={c.icon as IconName} title={c.name} subtitle="Editar" onPress={() => open(c)} />
+                <SettingsRow key={c.id} emoji={c.icon} title={c.name} subtitle="Editar" onPress={() => open(c)} />
               ))}
           </Card>
         </View>
       ))}
-      <Button label="Nueva categoría" onPress={() => open({ id: newId(), name: '', icon: 'bag', color: categoryColors[0], kind: 'expense' })} />
+      <Button label="Nueva categoría" onPress={() => open({ id: newId(), name: '', icon: '🛍️', color: categoryColors[0], kind: 'expense' })} />
 
       <Sheet visible={!!draft} title={isNew ? 'Nueva categoría' : 'Editar categoría'} onClose={() => setDraft(null)}>
         {draft && (
@@ -81,10 +79,10 @@ export function Categories() {
               </View>
             )}
             <View style={styles.picker}>
-              {ICONS.map((icon) => (
-                <PressableScale key={icon} accessibilityLabel={`Icono ${icon}`} onPress={() => setDraft({ ...draft, icon })}>
+              {CATEGORY_EMOJI.map((icon) => (
+                <PressableScale key={icon} accessibilityLabel={`Emoji ${icon}`} onPress={() => setDraft({ ...draft, icon })}>
                   <View style={[styles.choice, draft.icon === icon && styles.selected]}>
-                    <Icon name={icon} />
+                    <CategoryIcon value={icon} />
                   </View>
                 </PressableScale>
               ))}
