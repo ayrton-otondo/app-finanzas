@@ -69,7 +69,7 @@ export function Option({ label, detail, selected, onPress }: { label: string; de
           {label}
         </Text>
         {detail ? <Text style={[type.caption, styles.muted]}>{detail}</Text> : null}
-        {selected ? <Icon name="check" color={colors.brandPrimary} /> : null}
+        {selected ? <Icon name="check" /> : null}
       </View>
     </PressableScale>
   );
@@ -84,21 +84,23 @@ export function Confirm({
   title,
   message,
   actions,
+  cancelLabel = 'Cancelar',
   onClose,
 }: {
   visible: boolean;
   title: string;
   message?: string;
   actions: { label: string; onPress: () => void }[];
+  cancelLabel?: string;
   onClose: () => void;
 }) {
   return (
     <Sheet visible={visible} title={title} onClose={onClose}>
       {message ? <Text style={[type.body, styles.secondary]}>{message}</Text> : null}
       {actions.map((a) => (
-        <Button key={a.label} label={a.label} variant="glass" onPress={a.onPress} />
+        <Button key={a.label} label={a.label} variant="secondary" onPress={a.onPress} />
       ))}
-      <Button label="Cancelar" variant="glass" onPress={onClose} />
+      <Button label={cancelLabel} variant="secondary" onPress={onClose} />
     </Sheet>
   );
 }
@@ -119,7 +121,7 @@ const styles = StyleSheet.create({
   body: { gap: gap.sm },
   option: { flexDirection: 'row', alignItems: 'center', gap: gap.sm, minHeight: 44, paddingHorizontal: padding.xs },
   grow: { flex: 1 },
-  selected: { color: colors.brandPrimary },
+  selected: { fontFamily: type.headline.fontFamily },
   muted: { color: colors.textMuted },
   secondary: { color: colors.textSecondary },
   field: {
@@ -129,7 +131,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.glassStroke,
-    backgroundColor: colors.glassFill,
+    backgroundColor: colors.bgSurfaceRaised,
     paddingHorizontal: padding.md,
   },
 });

@@ -1,4 +1,6 @@
 import ArrowDown01Icon from '@hugeicons/core-free-icons/ArrowDown01Icon';
+import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';
+import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
 import Calendar03Icon from '@hugeicons/core-free-icons/Calendar03Icon';
 import Search02Icon from '@hugeicons/core-free-icons/Search02Icon';
 import Settings02Icon from '@hugeicons/core-free-icons/Settings02Icon';
@@ -15,6 +17,8 @@ import { iconXml } from './icon-xml';
  */
 const HUGEICONS = {
   'chevron-down': ArrowDown01Icon,
+  'chevron-left': ArrowLeft01Icon,
+  'chevron-right': ArrowRight01Icon,
   calendar: Calendar03Icon,
   search: Search02Icon,
   settings: Settings02Icon,

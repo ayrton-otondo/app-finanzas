@@ -32,7 +32,7 @@ export function Budgets() {
 
   return (
     <Screen title="Presupuestos" onClose={close}>
-      <Text style={[type.body, styles.muted]}>Límite por período en {currency}. La barra avisa desde el 80%.</Text>
+      <Text style={[type.body, styles.muted]}>Límite por período en {currency}. En Inicio, el monto se pone ámbar desde el 80%.</Text>
       <Card>
         {data.categories
           .filter((c) => c.kind === 'expense')
@@ -70,7 +70,7 @@ export function Budgets() {
           placeholder="Monto límite"
         />
         <Button label="Guardar" onPress={() => save(toCents(amount))} />
-        <Button label="Quitar límite" variant="glass" onPress={() => save(0)} />
+        <Button label="Quitar límite" variant="secondary" onPress={() => save(0)} />
       </Sheet>
     </Screen>
   );

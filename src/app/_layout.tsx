@@ -10,6 +10,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { ToastProvider } from '@/components/toast';
 import { StoreProvider } from '@/data/store';
 
 import { colors } from '@/theme';
@@ -37,9 +38,11 @@ export default function RootLayout() {
       <StoreProvider>
         {/* Keeps a phone width in desktop browsers. */}
         <View style={styles.frame}>
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgApp } }}>
-            <Stack.Screen name="transaction" options={{ presentation: 'modal' }} />
-          </Stack>
+          <ToastProvider>
+            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgApp } }}>
+              <Stack.Screen name="transaction" options={{ presentation: 'modal' }} />
+            </Stack>
+          </ToastProvider>
         </View>
       </StoreProvider>
     </>

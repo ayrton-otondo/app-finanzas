@@ -89,7 +89,7 @@ export function Categories() {
             </View>
             {error ? <Text style={[type.body, styles.error]}>{error}</Text> : null}
             <Button label="Guardar" onPress={save} />
-            {!isNew && <Button label="Eliminar" variant="glass" onPress={remove} />}
+            {!isNew && <Button label="Eliminar" variant="secondary" onPress={remove} />}
           </>
         )}
       </Sheet>

@@ -15,12 +15,27 @@ import { PressableScale } from '@/components/pressable-scale';
 import { Background } from '@/components/screen';
 import { Field, Option, Sheet } from '@/components/sheet';
 import { StatPill } from '@/components/stat-pill';
+import { useToast } from '@/components/toast';
 import { TransactionRow } from '@/components/transaction-row';
 import { sampleTransactions } from '@/data/seed';
 import { useStore } from '@/data/store';
 import type { Kind } from '@/data/types';
 import { colors, fitNumber, gap, padding, radius, shadows, type } from '@/theme';
-import { currencySymbol, dayLabel, formatMoney, formatShort, groupByDay, periodLabel, periodRange, totals } from '@/utils/finance';
+import {
+  comparison,
+  currencySymbol,
+  dayLabel,
+  formatCompact,
+  formatMoney,
+  formatShort,
+  groupByDay,
+  periodLabel,
+  periodOffset,
+  periodRange,
+  totals,
+} from '@/utils/finance';
+
+const PERIOD_NAME = { week: 'de la semana', month: 'del mes', year: 'del año' };
 
 export function Home() {
   const { data, update, today } = useStore();
@@ -32,15 +47,32 @@ export function Home() {
   const [sheet, setSheet] = useState<'list' | 'period' | null>(null);
 
   const { period, currency, currentListId, monthStartDay } = data.settings;
+  // Show the entry that was just saved, whatever filters were on.
+  const { notice } = useToast();
+  const [seen, setSeen] = useState(notice);
+  if (notice !== seen) {
+    setSeen(notice);
+    if (notice?.entry) {
+      setKind(notice.entry.kind);
+      setCategoryId(null);
+      setSearch(null);
+      setOffset(periodOffset(period, today, notice.entry.date, monthStartDay));
+    }
+  }
+
   const list = data.lists.find((l) => l.id === currentListId) ?? data.lists[0];
   const all = data.transactions.filter((t) => t.listId === list.id);
   const range = periodRange(period, today, offset, monthStartDay);
   const inPeriod = all.filter((t) => t.date >= range.start && t.date <= range.end);
   const sum = totals(inPeriod);
   const barKind: Kind = kind ?? 'expense';
-  const categories = data.categories.filter((c) => c.kind === barKind);
   const spentBy = (id: string) => inPeriod.filter((t) => t.categoryId === id).reduce((total, t) => total + t.cents, 0);
-  const highest = Math.max(1, ...categories.map((c) => spentBy(c.id)));
+  const bars = data.categories
+    .filter((c) => c.kind === barKind)
+    .map((category) => ({ category, spent: spentBy(category.id) }))
+    .sort((a, b) => b.spent - a.spent);
+  const highest = bars[0]?.spent ?? 0;
+  const change = comparison(all, barKind, period, today, offset, monthStartDay);
   const byId = new Map(data.categories.map((c) => [c.id, c]));
 
   const query = search?.trim().toLowerCase();
@@ -72,7 +104,20 @@ export function Home() {
         ) : (
           <>
             <View style={styles.total}>
-              <Text style={[type.caption, styles.muted]}>Total · {periodLabel(period, range)}</Text>
+              <View style={styles.periodRow}>
+                <PressableScale accessibilityLabel="Período anterior" onPress={() => setOffset(offset - 1)}>
+                  <View style={styles.arrow}>
+                    <Icon name="chevron-left" color={colors.textSecondary} />
+                  </View>
+                </PressableScale>
+                <Text style={type.body}>{periodLabel(period, range)}</Text>
+                <PressableScale accessibilityLabel="Período siguiente" disabled={offset >= 1} accessibilityState={{ disabled: offset >= 1 }} onPress={() => setOffset(offset + 1)}>
+                  <View style={[styles.arrow, offset >= 1 && styles.disabled]}>
+                    <Icon name="chevron-right" color={colors.textSecondary} />
+                  </View>
+                </PressableScale>
+              </View>
+              <Text style={[type.caption, styles.muted]}>Saldo {PERIOD_NAME[period]}</Text>
               <View style={styles.amount}>
                 {/* A new value fades in, so a change is noticed. */}
                 <Animated.Text key={sum.balance} entering={FadeIn.duration(180)} numberOfLines={1} adjustsFontSizeToFit style={fitNumber(type.displayTotal, formatMoney(sum.balance), 10)}>
@@ -84,29 +129,36 @@ export function Home() {
                 <StatPill kind="expense" value={formatShort(sum.expense)} active={kind === 'expense'} onPress={() => toggleKind('expense')} />
                 <StatPill kind="income" value={formatShort(sum.income)} active={kind === 'income'} onPress={() => toggleKind('income')} />
               </View>
+              {change && (
+                <Text style={[type.caption, styles.change]}>
+                  {barKind === 'expense' ? 'Gastos' : 'Ingresos'}: {change}
+                </Text>
+              )}
             </View>
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.bars}>
-              {categories.map((c) => {
-                const spent = spentBy(c.id);
-                const budget = data.budgets[c.id];
-                return (
-                  <CategoryBar
-                    key={c.id}
-                    icon={c.icon}
-                    label={c.name}
-                    value={formatShort(spent)}
-                    level={spent / highest}
-                    empty={spent === 0}
-                    // Warns from 80% of the budget.
-                    warning={!!budget && spent / budget >= 0.8}
-                    selected={categoryId === c.id}
-                    dimmed={!!categoryId && categoryId !== c.id}
-                    onPress={() => setCategoryId(categoryId === c.id ? null : c.id)}
-                  />
-                );
-              })}
-            </ScrollView>
+            {highest > 0 && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.bars}>
+                {bars.map(({ category: c, spent }) => {
+                  const budget = data.budgets[c.id];
+                  return (
+                    <CategoryBar
+                      key={c.id}
+                      icon={c.icon}
+                      label={c.name}
+                      value={formatCompact(spent)}
+                      fullValue={formatShort(spent)}
+                      level={spent / highest}
+                      empty={spent === 0}
+                      // Warns from 80% of the budget.
+                      warning={!!budget && spent / budget >= 0.8}
+                      selected={categoryId === c.id}
+                      dimmed={!!categoryId && categoryId !== c.id}
+                      onPress={() => setCategoryId(categoryId === c.id ? null : c.id)}
+                    />
+                  );
+                })}
+              </ScrollView>
+            )}
           </>
         )}
 
@@ -134,6 +186,7 @@ export function Home() {
                     title={t.description || category?.name || 'Movimiento'}
                     tag={t.tags.join(' ')}
                     amount={`${t.kind === 'income' ? '+' : ''}${symbol} ${formatMoney(t.cents)}`}
+                    income={t.kind === 'income'}
                     onPress={() => router.push({ pathname: '/transaction', params: { id: t.id } })}
                   />
                 );
@@ -150,7 +203,7 @@ export function Home() {
             {data.transactions.length === 0 && (
               <Button
                 label="Cargar datos de ejemplo"
-                variant="glass"
+                variant="secondary"
                 onPress={() => update((d) => ({ ...d, tags: ['#valeria', '#internet'], transactions: sampleTransactions(list.id, today) }))}
               />
             )}
@@ -219,20 +272,24 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: padding.md, gap: gap.lg },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: gap.sm },
   listPill: { flex: 1, alignItems: 'flex-start' },
-  total: { alignItems: 'center', gap: gap.xs },
+  total: { alignItems: 'center', gap: gap['2xs'] },
+  periodRow: { flexDirection: 'row', alignItems: 'center', gap: gap.xs },
+  arrow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  disabled: { opacity: 0.3 },
+  change: { color: colors.textSecondary, marginTop: padding.xs },
   amount: { flexDirection: 'row', alignItems: 'flex-end', gap: gap.xs, maxWidth: '100%' },
   currency: { color: colors.textMuted, marginBottom: padding.sm },
   stats: {
     flexDirection: 'row',
+    alignSelf: 'stretch',
     gap: gap['2xs'],
+    marginTop: padding.xs,
     padding: padding['2xs'],
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: colors.borderDefault,
-    backgroundColor: colors.glassFill,
+    borderRadius: radius.lg,
+    backgroundColor: colors.bgSurface,
   },
-  bars: { flexGrow: 1, justifyContent: 'center', gap: gap.md },
-  day: { gap: gap.lg },
+  bars: { flexGrow: 1, justifyContent: 'center', gap: gap['2xs'] },
+  day: { gap: gap.xs },
   dayHeader: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: padding.xs },
   muted: { color: colors.textMuted },
   empty: { gap: gap.md, paddingVertical: padding.md },

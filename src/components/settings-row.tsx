@@ -14,7 +14,7 @@ export function SettingsRow({ icon, emoji, title, subtitle, onPress }: Props) {
     <PressableScale onPress={onPress}>
       <View style={styles.row}>
         <View style={[styles.iconWrap, !emoji && styles.iconCircle]}>
-          {emoji ? <CategoryIcon value={emoji} size={28} /> : icon ? <Icon name={icon} color={colors.brandPrimary} /> : null}
+          {emoji ? <CategoryIcon value={emoji} size={28} /> : icon ? <Icon name={icon} /> : null}
         </View>
         <View style={styles.text}>
           <Text numberOfLines={1} style={type.body}>
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconCircle: { borderRadius: radius.full, backgroundColor: colors.brandPrimarySubtle },
+  iconCircle: { borderRadius: radius.full, backgroundColor: colors.bgSurfaceRaised },
   text: { flex: 1, gap: gap['2xs'] },
   muted: { color: colors.textMuted },
 });

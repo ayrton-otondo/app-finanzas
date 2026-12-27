@@ -1,17 +1,13 @@
 import type { ReactNode } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { radius } from '@/theme';
+import { colors, radius } from '@/theme';
 
-import { GlassSurface } from './glass-surface';
-
-/** Glass container that groups list rows. */
+/** Flat container that groups list rows. */
 export function Card({ children }: { children: ReactNode }) {
-  return (
-    <GlassSurface borderRadius={radius.lg} style={styles.card}>
-      {children}
-    </GlassSurface>
-  );
+  return <View style={styles.card}>{children}</View>;
 }
 
-const styles = StyleSheet.create({ card: { alignSelf: 'stretch' } });
+const styles = StyleSheet.create({
+  card: { alignSelf: 'stretch', borderRadius: radius.lg, backgroundColor: colors.bgSurface },
+});

@@ -1,15 +1,14 @@
 import * as Haptics from 'expo-haptics';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { radius, type } from '@/theme';
+import { colors, radius, type } from '@/theme';
 
-import { GlassSurface } from './glass-surface';
 import { Icon } from './icon';
 import { PressableScale } from './pressable-scale';
 
-type Props = { value: string | 'backspace'; onPress?: (value: string) => void };
+type Props = { value: string | 'backspace'; height: number; onPress?: (value: string) => void };
 
-export function KeypadKey({ value, onPress }: Props) {
+export function KeypadKey({ value, height, onPress }: Props) {
   const isBackspace = value === 'backspace';
   return (
     <PressableScale
@@ -19,14 +18,14 @@ export function KeypadKey({ value, onPress }: Props) {
         if (process.env.EXPO_OS === 'ios') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
       }}
       onPress={() => onPress?.(value)}>
-      <GlassSurface borderRadius={radius.md} style={styles.surface}>
+      <View style={[styles.surface, { height }]}>
         {isBackspace ? <Icon name="backspace" /> : <Text style={type.titleMedium}>{value}</Text>}
-      </GlassSurface>
+      </View>
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
   key: { flex: 1 },
-  surface: { height: 64, alignItems: 'center', justifyContent: 'center' },
+  surface: { borderRadius: radius.md, backgroundColor: colors.bgSurface, alignItems: 'center', justifyContent: 'center' },
 });

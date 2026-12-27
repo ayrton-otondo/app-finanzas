@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, gap, radius, type } from '@/theme';
 import { addMonths, fromISO, periodLabel, periodRange, toISO } from '@/utils/finance';
 
+import { Icon, type IconName } from './icon';
 import { PressableScale } from './pressable-scale';
 
 export function Calendar({ value, onChange }: { value: string; onChange: (date: string) => void }) {
@@ -14,9 +15,9 @@ export function Calendar({ value, onChange }: { value: string; onChange: (date: 
   return (
     <View style={styles.calendar}>
       <View style={styles.header}>
-        <Arrow label="Mes anterior" text="‹" onPress={() => setMonth(addMonths(month, -1))} />
+        <Arrow label="Mes anterior" icon="chevron-left" onPress={() => setMonth(addMonths(month, -1))} />
         <Text style={type.body}>{periodLabel('month', periodRange('month', month))}</Text>
-        <Arrow label="Mes siguiente" text="›" onPress={() => setMonth(addMonths(month, 1))} />
+        <Arrow label="Mes siguiente" icon="chevron-right" onPress={() => setMonth(addMonths(month, 1))} />
       </View>
       <View style={styles.grid}>
         {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
@@ -34,7 +35,7 @@ export function Calendar({ value, onChange }: { value: string; onChange: (date: 
             <View key={iso} style={styles.cell}>
               <PressableScale accessibilityLabel={iso} onPress={() => onChange(iso)}>
                 <View style={[styles.day, selected && styles.selected]}>
-                  <Text style={[type.body, selected && styles.onPrimary]}>{i + 1}</Text>
+                  <Text style={type.body}>{i + 1}</Text>
                 </View>
               </PressableScale>
             </View>
@@ -45,11 +46,11 @@ export function Calendar({ value, onChange }: { value: string; onChange: (date: 
   );
 }
 
-function Arrow({ label, text, onPress }: { label: string; text: string; onPress: () => void }) {
+function Arrow({ label, icon, onPress }: { label: string; icon: IconName; onPress: () => void }) {
   return (
     <PressableScale accessibilityLabel={label} onPress={onPress}>
       <View style={styles.day}>
-        <Text style={type.titleMedium}>{text}</Text>
+        <Icon name={icon} />
       </View>
     </PressableScale>
   );
@@ -61,7 +62,6 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: { width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 2 },
   day: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },
-  selected: { backgroundColor: colors.brandPrimary },
-  onPrimary: { color: colors.textOnPrimary },
+  selected: { backgroundColor: colors.bgSelected },
   muted: { color: colors.textMuted },
 });

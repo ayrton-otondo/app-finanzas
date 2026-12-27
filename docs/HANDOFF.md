@@ -2,6 +2,15 @@
 
 Newest entry first.
 
+## UX review, stages 1 to 3, and flat surfaces (Claude)
+- Feedback: toast after saving or deleting (`src/components/toast.tsx`), undo for deletes, and Inicio moves its filters to show a new entry. Leaving the form with changes asks first, also with the back button (`usePreventRemove`).
+- Form: amount first, no preselected category, most used categories first, "Etiqueta" chip, keypad and Guardar fixed at the bottom.
+- Inicio: Saldo, Gastos and Ingresos are written out, period arrows, comparison with the previous period (same number of days when the period is unfinished), lower bars with names sorted by amount.
+- Style: glass only on the round buttons, lighter muted grey, neutral selection.
+- Checked: browser flow test, and that the keypad fits at 375x667 and 320x568. Not checked: a real phone, a screen reader.
+- Known: on short phones the date, frequency and list pills need a small scroll. The category and list forms in Configuración do not ask before discarding.
+- Next: feedback from the user.
+
 ## Neutral category bars (Claude)
 - Done: categories have no color (field, picker and theme list removed). Bars are neutral, without a container, and their height is relative to the highest category. The + button is 48 px like the others.
 - From 80% of a budget, only the number turns amber. The bar height no longer shows budget progress; that is in Configuración > Presupuestos.

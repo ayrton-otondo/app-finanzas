@@ -22,31 +22,47 @@ export function Background({ children }: { children: ReactNode }) {
   );
 }
 
+type ScreenProps = {
+  title?: string;
+  /** Replaces the title. */
+  header?: ReactNode;
+  /** Stays visible below the scrolling content. */
+  footer?: ReactNode;
+  onClose: () => void;
+  children: ReactNode;
+};
+
 /** Scrollable screen with a title and a close button. */
-export function Screen({ title, onClose, children }: { title?: string; onClose: () => void; children: ReactNode }) {
+export function Screen({ title, header, footer, onClose, children }: ScreenProps) {
   const insets = useSafeAreaInsets();
   const [first, ...rest] = (title ?? '').split(' ');
   return (
     <Background>
       <ScrollView
+        style={styles.scroll}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + padding.xs, paddingBottom: insets.bottom + padding.xl }]}>
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + padding.xs, paddingBottom: footer ? padding.sm : insets.bottom + padding.xl }]}>
         <View style={styles.header}>
           {/* First word in medium, the rest in light. */}
-          <Text style={[type.titleLarge, styles.title]}>
-            <Text style={styles.strong}>{first}</Text>
-            {rest.length ? ` ${rest.join(' ')}` : ''}
-          </Text>
+          {header ?? (
+            <Text style={[type.titleLarge, styles.title]}>
+              <Text style={styles.strong}>{first}</Text>
+              {rest.length ? ` ${rest.join(' ')}` : ''}
+            </Text>
+          )}
           <IconButton icon="x" label="Cerrar" onPress={onClose} />
         </View>
         {children}
       </ScrollView>
+      {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + padding.sm }]}>{footer}</View> : null}
     </Background>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bgApp, overflow: 'hidden' },
+  scroll: { flex: 1 },
+  footer: { paddingHorizontal: padding.md, paddingTop: padding.xs, gap: gap.sm },
   content: { paddingHorizontal: padding.md, gap: gap.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: gap.sm },
   title: { flex: 1 },

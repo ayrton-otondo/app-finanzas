@@ -12,10 +12,11 @@ type Props = {
   title: string;
   tag?: string;
   amount: string;
+  income?: boolean;
   onPress?: () => void;
 };
 
-export function TransactionRow({ icon, category, title, tag, amount, onPress }: Props) {
+export function TransactionRow({ icon, category, title, tag, amount, income, onPress }: Props) {
   return (
     <PressableScale onPress={onPress}>
       <View style={styles.row}>
@@ -35,7 +36,7 @@ export function TransactionRow({ icon, category, title, tag, amount, onPress }: 
             </Text>
           ) : null}
         </View>
-        <Text style={type.body}>{amount}</Text>
+        <Text style={[type.body, income && styles.income]}>{amount}</Text>
       </View>
     </PressableScale>
   );
@@ -57,5 +58,6 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, gap: gap['2xs'] },
   muted: { color: colors.textMuted },
-  tag: { color: colors.brandPrimary },
+  tag: { color: colors.textSecondary },
+  income: { color: colors.income },
 });

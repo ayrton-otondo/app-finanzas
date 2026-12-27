@@ -5,13 +5,16 @@ export const colors = {
   bgApp: '#0a0c0e',
   bgSurface: '#14171a',
   bgSurfaceRaised: '#22262a',
+  /** Selected chip, tab or day. Green is only for the main action and income. */
+  bgSelected: '#3a4046',
   glassFill: '#ffffff14',
   glassFillStrong: '#ffffff29',
   glassStroke: '#ffffff3d',
   borderDefault: '#ffffff1f',
   textPrimary: '#ffffff',
   textSecondary: '#b3b9bf',
-  textMuted: '#6a7178',
+  /** At least 4.5:1 on every surface where it is used. */
+  textMuted: '#9aa1a8',
   textOnPrimary: '#022c1c',
   brandPrimary: '#32d583',
   brandPrimaryPressed: '#12b76a',
@@ -20,8 +23,8 @@ export const colors = {
   expense: '#f97066',
   income: '#32d583',
   warning: '#fdb022',
-  barTop: '#ffffffcc',
-  barBottom: '#ffffff1f',
+  bar: '#454b51',
+  barSelected: '#6a7178',
   overlayScrim: '#000000a3',
 } as const;
 
@@ -55,6 +58,7 @@ export const type = {
   body: text(fonts.semibold, 15, 22),
   captionStrong: text(fonts.semibold, 13, 18),
   caption: text(fonts.regular, 13, 18),
+  small: text(fonts.semibold, 12, 16),
   label: text(fonts.semibold, 11, 14, 2),
 } as const;
 

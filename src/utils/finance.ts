@@ -43,6 +43,13 @@ export const formatMoney = (cents: number) => {
 /** Like formatMoney, without ".00". */
 export const formatShort = (cents: number) => formatMoney(cents).replace(/\.00$/, '');
 
+/** Fits above a bar: cents only below 100,000, and millions as "1.23 M". */
+export const formatCompact = (cents: number) => {
+  const units = Math.abs(cents) / 100;
+  if (units >= 999_999.5) return `${cents < 0 ? '-' : ''}${formatShort(Math.round(units / 10_000)).replace(/(\.\d)0$/, '$1')} M`;
+  return units >= 100_000 ? formatShort(Math.round(cents / 100) * 100) : formatShort(cents);
+};
+
 export const currencySymbol = (code: string) =>
   ({ BOB: 'Bs', USD: '$', EUR: '€', ARS: '$', PEN: 'S/', CLP: '$', BRL: 'R$', MXN: '$' })[code] ?? code;
 
@@ -72,6 +79,14 @@ export const periodLabel = (period: Period, range: { start: string; end: string 
   return `${short(range.start)} – ${short(range.end)}`;
 };
 
+/** Offset of the period that contains `date`, for `periodRange`. */
+export const periodOffset = (period: Period, today: string, date: string, monthStartDay = 1) => {
+  let offset = 0;
+  while (date < periodRange(period, today, offset, monthStartDay).start) offset--;
+  while (date > periodRange(period, today, offset, monthStartDay).end) offset++;
+  return offset;
+};
+
 export const dayLabel = (iso: string, today: string) => {
   if (iso === today) return 'hoy';
   if (iso === addDays(today, -1)) return 'ayer';
@@ -91,6 +106,33 @@ export const totals = (list: Transaction[]) => {
     else expense += t.cents;
   }
   return { income, expense, balance: income - expense };
+};
+
+/**
+ * Compares a period with the one before it, in words. The current period is
+ * unfinished, so it is compared with the same number of days.
+ */
+export const comparison = (list: Transaction[], kind: Kind, period: Period, today: string, offset: number, monthStartDay = 1) => {
+  if (offset > 0) return null;
+  const range = periodRange(period, today, offset, monthStartDay);
+  const before = periodRange(period, today, offset - 1, monthStartDay);
+  let { end } = range;
+  let beforeEnd = before.end;
+  if (offset === 0) {
+    end = today;
+    const days = Math.round((fromISO(today).getTime() - fromISO(range.start).getTime()) / 86_400_000);
+    const sameDay = addDays(before.start, days);
+    if (sameDay < beforeEnd) beforeEnd = sameDay;
+  }
+  const sum = (from: string, to: string) => totals(list.filter((t) => t.date >= from && t.date <= to))[kind];
+  const previous = sum(before.start, beforeEnd);
+  if (previous === 0) return null;
+  const percent = Math.round(((sum(range.start, end) - previous) / previous) * 100);
+  const start = fromISO(before.start);
+  const name =
+    period === 'week' ? 'la semana anterior' : period === 'year' ? String(start.getFullYear()) : monthStartDay === 1 ? MONTHS[start.getMonth()] : 'el período anterior';
+  const when = (offset === 0 ? `a esta altura de ${name}` : `en ${name}`).replace('de el ', 'del ');
+  return percent === 0 ? `Igual que ${when}` : `${formatShort(Math.abs(percent) * 100)}% ${percent > 0 ? 'más' : 'menos'} que ${when}`;
 };
 
 export const groupByDay = (list: Transaction[]) => {

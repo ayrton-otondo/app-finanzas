@@ -73,7 +73,7 @@ export function Lists() {
             {!isNew && data.lists.length > 1 && (
               <>
                 {confirming && <Text style={[type.body, styles.warning]}>Se borrarán sus {count} movimientos. No se puede deshacer.</Text>}
-                <Button label={confirming ? 'Sí, eliminar' : 'Eliminar lista'} variant="glass" onPress={remove} />
+                <Button label={confirming ? 'Sí, eliminar' : 'Eliminar lista'} variant="secondary" onPress={remove} />
               </>
             )}
           </>
