@@ -9,6 +9,7 @@ Newest entry first.
 - Style: glass only on the round buttons, the pills and the expense/income switches, lighter muted grey, neutral selection.
 - Checked: browser flow test, and that the keypad fits at 375x667 and 320x568. Not checked: a real phone, a screen reader.
 - Known: on short phones the date, frequency and list pills need a small scroll. The category and list forms in Configuración do not ask before discarding.
+- Fixed: on the web, screens were downloaded on first tap, which left a black screen on a slow connection. `asyncRoutes` is now off in `app.json`.
 - Next: feedback from the user.
 
 ## Neutral category bars (Claude)
