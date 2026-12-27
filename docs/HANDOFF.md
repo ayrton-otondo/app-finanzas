@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## Emoji and amount inside the bars (Claude)
+- `CategoryBar`: no name text, emoji inside the bar and the amount under it. The name is still in the accessibility label.
+- Bars go from 60 to 144 px so both always fit. The 60 px base means heights show the order and the gap, not exact proportions.
+
 ## Import from MonAI (Claude)
 - "Importar CSV" also reads MonAI exports, several files at once. Each file becomes a list named after it. The sign gives the kind, dates move from UTC to the file's time zone, and category emoji are kept. BOL and BOB are both treated as bolivianos.
 - Importing the same file again adds nothing. After an import, Inicio opens the list with the most new entries.
