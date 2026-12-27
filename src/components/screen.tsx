@@ -5,7 +5,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from '@/data/store';
 import { colors, gap, padding, type } from '@/theme';
 
-import { AmbientGlow } from './ambient-glow';
 import { IconButton } from './icon-button';
 
 export function Background({ children }: { children: ReactNode }) {
@@ -13,8 +12,6 @@ export function Background({ children }: { children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={styles.screen}>
-      <AmbientGlow size={320} left={200} top={-120} />
-      <AmbientGlow size={300} left={-140} top={560} />
       {children}
       {saveError && (
         <Text accessibilityRole="alert" style={[type.captionStrong, styles.error, { paddingBottom: insets.bottom + padding.xs }]}>
