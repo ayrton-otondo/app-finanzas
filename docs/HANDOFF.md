@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## Neutral category bars (Claude)
+- Done: categories have no color (field, picker and theme list removed). Bars are neutral, without a container, and their height is relative to the highest category. The + button is 48 px like the others.
+- From 80% of a budget, only the number turns amber. The bar height no longer shows budget progress; that is in Configuración > Presupuestos.
+- Not checked: a real phone.
+- Next: waiting for the user on the UX review stages and on moving the remaining icons to Hugeicons.
+
 ## Outfit type (Claude)
 - Done: Outfit for the total, the amount, the keypad and the titles. Long numbers shrink instead of being cut (`fitNumber`).
 - Next: the UX review stages agreed with the user (feedback and undo first, then the entry form, then Inicio).

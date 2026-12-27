@@ -11,7 +11,7 @@ import { Field, Option, Sheet } from '@/components/sheet';
 import { newId, useStore } from '@/data/store';
 import type { Category } from '@/data/types';
 import { close } from '@/screens/transaction';
-import { categoryColors, colors, gap, radius, type } from '@/theme';
+import { colors, gap, radius, type } from '@/theme';
 
 export function Categories() {
   const { data, update } = useStore();
@@ -66,7 +66,7 @@ export function Categories() {
           </Card>
         </View>
       ))}
-      <Button label="Nueva categoría" onPress={() => open({ id: newId(), name: '', icon: '🛍️', color: categoryColors[0], kind: 'expense' })} />
+      <Button label="Nueva categoría" onPress={() => open({ id: newId(), name: '', icon: '🛍️', kind: 'expense' })} />
 
       <Sheet visible={!!draft} title={isNew ? 'Nueva categoría' : 'Editar categoría'} onClose={() => setDraft(null)}>
         {draft && (
@@ -84,13 +84,6 @@ export function Categories() {
                   <View style={[styles.choice, draft.icon === icon && styles.selected]}>
                     <CategoryIcon value={icon} />
                   </View>
-                </PressableScale>
-              ))}
-            </View>
-            <View style={styles.picker}>
-              {categoryColors.map((color, i) => (
-                <PressableScale key={color} accessibilityLabel={`Color ${i + 1}`} onPress={() => setDraft({ ...draft, color })}>
-                  <View style={[styles.choice, { backgroundColor: color }, draft.color === color && styles.selected]} />
                 </PressableScale>
               ))}
             </View>

@@ -39,6 +39,8 @@ export function Home() {
   const sum = totals(inPeriod);
   const barKind: Kind = kind ?? 'expense';
   const categories = data.categories.filter((c) => c.kind === barKind);
+  const spentBy = (id: string) => inPeriod.filter((t) => t.categoryId === id).reduce((total, t) => total + t.cents, 0);
+  const highest = Math.max(1, ...categories.map((c) => spentBy(c.id)));
   const byId = new Map(data.categories.map((c) => [c.id, c]));
 
   const query = search?.trim().toLowerCase();
@@ -86,19 +88,20 @@ export function Home() {
 
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.bars}>
               {categories.map((c) => {
-                const spent = inPeriod.filter((t) => t.categoryId === c.id).reduce((s, t) => s + t.cents, 0);
+                const spent = spentBy(c.id);
                 const budget = data.budgets[c.id];
-                const fill = budget ? spent / budget : spent / (sum[barKind] || 1);
                 return (
                   <CategoryBar
                     key={c.id}
                     icon={c.icon}
                     label={c.name}
-                    // Warning color from 80% of the budget.
-                    color={budget && fill >= 0.8 ? colors.warning : c.color}
                     value={formatShort(spent)}
-                    fill={fill}
+                    level={spent / highest}
+                    empty={spent === 0}
+                    // Warns from 80% of the budget.
+                    warning={!!budget && spent / budget >= 0.8}
                     selected={categoryId === c.id}
+                    dimmed={!!categoryId && categoryId !== c.id}
                     onPress={() => setCategoryId(categoryId === c.id ? null : c.id)}
                   />
                 );
@@ -244,8 +247,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   fab: {
-    width: 64,
-    height: 64,
+    width: 48,
+    height: 48,
     borderRadius: radius.full,
     backgroundColor: colors.brandPrimary,
     alignItems: 'center',

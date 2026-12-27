@@ -20,10 +20,10 @@ export const colors = {
   expense: '#f97066',
   income: '#32d583',
   warning: '#fdb022',
+  barTop: '#ffffffcc',
+  barBottom: '#ffffff1f',
   overlayScrim: '#000000a3',
 } as const;
-
-export const categoryColors = ['#32d583', '#53b1fd', '#fdb022', '#f670c7', '#9b8afb', '#2ed3b7'] as const;
 
 export const padding = { none: 0, '2xs': 4, xs: 8, sm: 12, md: 16, lg: 20, xl: 24, '2xl': 32 } as const;
 export const gap = { '2xs': 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32 } as const;

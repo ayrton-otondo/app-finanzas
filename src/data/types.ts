@@ -4,7 +4,7 @@ export type Frequency = 'once' | 'weekly' | 'monthly' | 'yearly';
 
 export type List = { id: string; name: string };
 
-export type Category = { id: string; name: string; icon: string; color: string; kind: Kind };
+export type Category = { id: string; name: string; icon: string; kind: Kind };
 
 export type Transaction = {
   id: string;

@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, gap, padding, radius, type } from '@/theme';
+import { colors, gap, padding, type } from '@/theme';
 
 import { CategoryIcon } from './category-icon';
 import { PressableScale } from './pressable-scale';
@@ -20,7 +20,7 @@ export function TransactionRow({ icon, category, title, tag, amount, onPress }: 
     <PressableScale onPress={onPress}>
       <View style={styles.row}>
         <View style={styles.avatar}>
-          <CategoryIcon value={icon} />
+          <CategoryIcon value={icon} size={28} />
         </View>
         <View style={styles.text}>
           <Text numberOfLines={1} style={[type.caption, styles.muted]}>
@@ -52,8 +52,6 @@ const styles = StyleSheet.create({
   avatar: {
     width: 44,
     height: 44,
-    borderRadius: radius.full,
-    backgroundColor: colors.brandPrimarySubtle,
     alignItems: 'center',
     justifyContent: 'center',
   },
