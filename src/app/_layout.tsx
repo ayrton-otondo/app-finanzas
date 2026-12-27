@@ -1,7 +1,8 @@
 import { Nunito_400Regular } from '@expo-google-fonts/nunito/400Regular';
 import { Nunito_600SemiBold } from '@expo-google-fonts/nunito/600SemiBold';
 import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
-import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito/800ExtraBold';
+import { Outfit_300Light } from '@expo-google-fonts/outfit/300Light';
+import { Outfit_500Medium } from '@expo-google-fonts/outfit/500Medium';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -20,7 +21,8 @@ export default function RootLayout() {
     Nunito_400Regular,
     Nunito_600SemiBold,
     Nunito_700Bold,
-    Nunito_800ExtraBold,
+    Outfit_300Light,
+    Outfit_500Medium,
   });
 
   useEffect(() => {

@@ -33,7 +33,9 @@ export const fonts = {
   regular: 'Nunito_400Regular',
   semibold: 'Nunito_600SemiBold',
   bold: 'Nunito_700Bold',
-  extrabold: 'Nunito_800ExtraBold',
+  /** Outfit is for numbers and titles only. Small text stays in Nunito. */
+  displayLight: 'Outfit_300Light',
+  displayMedium: 'Outfit_500Medium',
 } as const;
 
 const text = (fontFamily: string, fontSize: number, lineHeight: number, letterSpacing = 0): TextStyle => ({
@@ -45,16 +47,22 @@ const text = (fontFamily: string, fontSize: number, lineHeight: number, letterSp
 });
 
 export const type = {
-  displayTotal: text(fonts.extrabold, 48, 56, -1),
-  displayAmount: text(fonts.extrabold, 40, 48, -1),
-  titleLarge: text(fonts.bold, 28, 36),
-  titleMedium: text(fonts.bold, 22, 28),
+  displayTotal: text(fonts.displayLight, 60, 68, -1.5),
+  displayAmount: text(fonts.displayLight, 48, 56, -1),
+  titleLarge: text(fonts.displayLight, 32, 40, -0.5),
+  titleMedium: text(fonts.displayLight, 26, 32),
   headline: text(fonts.bold, 17, 24),
   body: text(fonts.semibold, 15, 22),
   captionStrong: text(fonts.semibold, 13, 18),
   caption: text(fonts.regular, 13, 18),
   label: text(fonts.semibold, 11, 14, 2),
 } as const;
+
+/** Shrinks a one-line number once it has more than `maxChars` characters. */
+export const fitNumber = (style: { fontSize?: number; lineHeight?: number }, value: string, maxChars: number): TextStyle => ({
+  ...style,
+  fontSize: Math.floor((style.fontSize ?? 0) * Math.min(1, maxChars / value.length)),
+});
 
 export const shadows = {
   glassDrop: '0px 8px 24px -4px #00000047',

@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useStore } from '@/data/store';
-import { colors, gap, padding, type } from '@/theme';
+import { colors, fonts, gap, padding, type } from '@/theme';
 
 import { IconButton } from './icon-button';
 
@@ -25,13 +25,18 @@ export function Background({ children }: { children: ReactNode }) {
 /** Scrollable screen with a title and a close button. */
 export function Screen({ title, onClose, children }: { title?: string; onClose: () => void; children: ReactNode }) {
   const insets = useSafeAreaInsets();
+  const [first, ...rest] = (title ?? '').split(' ');
   return (
     <Background>
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.content, { paddingTop: insets.top + padding.xs, paddingBottom: insets.bottom + padding.xl }]}>
         <View style={styles.header}>
-          <Text style={[type.titleLarge, styles.title]}>{title}</Text>
+          {/* First word in medium, the rest in light. */}
+          <Text style={[type.titleLarge, styles.title]}>
+            <Text style={styles.strong}>{first}</Text>
+            {rest.length ? ` ${rest.join(' ')}` : ''}
+          </Text>
           <IconButton icon="x" label="Cerrar" onPress={onClose} />
         </View>
         {children}
@@ -45,5 +50,6 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: padding.md, gap: gap.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: gap.sm },
   title: { flex: 1 },
+  strong: { fontFamily: fonts.displayMedium },
   error: { backgroundColor: colors.bgSurfaceRaised, color: colors.expense, textAlign: 'center', paddingTop: padding.xs },
 });

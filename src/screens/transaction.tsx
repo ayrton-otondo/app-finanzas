@@ -16,7 +16,7 @@ import { Confirm, Field, Option, Sheet } from '@/components/sheet';
 import { newId, useStore } from '@/data/store';
 import type { Frequency, Kind } from '@/data/types';
 import { transition } from '@/motion';
-import { colors, gap, padding, radius, type } from '@/theme';
+import { colors, fitNumber, gap, padding, radius, type } from '@/theme';
 import { centsToInput, dayLabel, toCents } from '@/utils/finance';
 
 const FREQUENCIES: Record<Frequency, string> = { once: 'Una vez', weekly: 'Semanal', monthly: 'Mensual', yearly: 'Anual' };
@@ -148,7 +148,7 @@ export function TransactionScreen() {
             </PressableScale>
           ))}
         </View>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={[type.displayAmount, styles.amount, { color: colors[kind] }]}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[fitNumber(type.displayAmount, amount || '0', 7), styles.amount, { color: colors[kind] }]}>
           {amount || '0'}
         </Text>
         <Text style={[type.body, styles.muted]}>{data.settings.currency}</Text>

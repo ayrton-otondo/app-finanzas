@@ -41,7 +41,9 @@ https://www.figma.com/design/wAAMPOUyFkV1KGGU7SZnY5/?node-id=1-143
 - gap: 2xs 4, xs 8, sm 12, md 16, lg 24, xl 32
 - radius: none 0, xs 8, sm 12, md 16, lg 24, xl 32, full 999
 
-## Type (Nunito)
+## Type
+
+User's decision: numbers and titles use Outfit (300, with 500 for the first word of a title). Small text stays in Nunito. `src/theme.ts` has the current values and replaces the two Display and two Title rows below, which are the original Figma values.
 
 | Style | Weight | Size / line height | Letter spacing |
 |---|---|---|---|

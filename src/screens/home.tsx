@@ -19,7 +19,7 @@ import { TransactionRow } from '@/components/transaction-row';
 import { sampleTransactions } from '@/data/seed';
 import { useStore } from '@/data/store';
 import type { Kind } from '@/data/types';
-import { colors, gap, padding, radius, shadows, type } from '@/theme';
+import { colors, fitNumber, gap, padding, radius, shadows, type } from '@/theme';
 import { currencySymbol, dayLabel, formatMoney, formatShort, groupByDay, periodLabel, periodRange, totals } from '@/utils/finance';
 
 export function Home() {
@@ -73,7 +73,7 @@ export function Home() {
               <Text style={[type.caption, styles.muted]}>Total · {periodLabel(period, range)}</Text>
               <View style={styles.amount}>
                 {/* A new value fades in, so a change is noticed. */}
-                <Animated.Text key={sum.balance} entering={FadeIn.duration(180)} numberOfLines={1} adjustsFontSizeToFit style={type.displayTotal}>
+                <Animated.Text key={sum.balance} entering={FadeIn.duration(180)} numberOfLines={1} adjustsFontSizeToFit style={fitNumber(type.displayTotal, formatMoney(sum.balance), 10)}>
                   {formatMoney(sum.balance)}
                 </Animated.Text>
                 <Text style={[type.body, styles.currency]}>{currency}</Text>
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   listPill: { flex: 1, alignItems: 'flex-start' },
   total: { alignItems: 'center', gap: gap.xs },
   amount: { flexDirection: 'row', alignItems: 'flex-end', gap: gap.xs, maxWidth: '100%' },
-  currency: { color: colors.textMuted, marginBottom: padding.xs },
+  currency: { color: colors.textMuted, marginBottom: padding.sm },
   stats: {
     flexDirection: 'row',
     gap: gap['2xs'],

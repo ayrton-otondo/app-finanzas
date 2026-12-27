@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## Outfit type (Claude)
+- Done: Outfit for the total, the amount, the keypad and the titles. Long numbers shrink instead of being cut (`fitNumber`).
+- Next: the UX review stages agreed with the user (feedback and undo first, then the entry form, then Inicio).
+
 ## Micro animations (Claude)
 - Added: sheets slide and fade, category bars grow from the bottom, chips and stat pills cross-fade, the sign toggle slides, the total fades when it changes, day groups fade in, the amount shakes when saving without one, haptics on save (not on web).
 - Checked in the browser: bar growth, sheet in and out, pill fade. Not checked: feel and haptics on a real phone.
