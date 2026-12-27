@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useStore } from '@/data/store';
-import { colors, fonts, gap, padding, type } from '@/theme';
+import { colors, fonts, gap, padding, screenMargin, type } from '@/theme';
 
 import { IconButton } from './icon-button';
 
@@ -41,7 +41,7 @@ export function Screen({ title, header, footer, onClose, children }: ScreenProps
       <ScrollView
         style={styles.scroll}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + padding.xs, paddingBottom: footer ? padding.sm : insets.bottom + padding.xl }]}>
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + screenMargin.top, paddingBottom: footer ? padding.sm : insets.bottom + padding.xl }]}>
         <View style={styles.header}>
           {/* First word in medium, the rest in light. */}
           {header ?? (
@@ -62,8 +62,8 @@ export function Screen({ title, header, footer, onClose, children }: ScreenProps
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bgApp, overflow: 'hidden' },
   scroll: { flex: 1 },
-  footer: { paddingHorizontal: padding.md, paddingTop: padding.xs, gap: gap.sm },
-  content: { paddingHorizontal: padding.md, gap: gap.md },
+  footer: { paddingHorizontal: screenMargin.side, paddingTop: padding.xs, gap: gap.sm },
+  content: { paddingHorizontal: screenMargin.side, gap: gap.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: gap.sm },
   title: { flex: 1 },
   strong: { fontFamily: fonts.displayMedium },

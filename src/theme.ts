@@ -29,6 +29,8 @@ export const colors = {
 } as const;
 
 export const padding = { none: 0, '2xs': 4, xs: 8, sm: 12, md: 16, lg: 20, xl: 24, '2xl': 32 } as const;
+/** Free space between the content and the edges of the screen; `top` is added to the safe area. */
+export const screenMargin = { side: padding.xl, top: padding.lg } as const;
 export const gap = { '2xs': 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32 } as const;
 export const radius = { none: 0, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, full: 999 } as const;
 

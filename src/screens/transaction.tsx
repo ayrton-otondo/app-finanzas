@@ -3,6 +3,7 @@ import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Amount } from '@/components/amount';
 import { Button } from '@/components/button';
@@ -19,7 +20,7 @@ import { Confirm, Field, Option, Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { newId, useStore } from '@/data/store';
 import type { Frequency, Kind } from '@/data/types';
-import { colors, fitNumber, gap, padding, radius, type } from '@/theme';
+import { colors, fitNumber, gap, padding, radius, screenMargin, type } from '@/theme';
 import { centsToInput, dayLabel, toCents } from '@/utils/finance';
 
 const FREQUENCIES: Record<Frequency, string> = { once: 'Una vez', weekly: 'Semanal', monthly: 'Mensual', yearly: 'Anual' };
@@ -31,6 +32,7 @@ export function TransactionScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { data, update, today } = useStore();
   const { notify } = useToast();
+  const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
   const existing = data.transactions.find((t) => t.id === id);
   const recurrence = data.recurrences.find((r) => r.id === existing?.recurrenceId);
@@ -79,7 +81,7 @@ export function TransactionScreen() {
   const valid = cents > 0 && !!categoryId;
 
   // The keypad always fits: its keys shrink on short screens.
-  const keyHeight = Math.max(44, Math.min(60, Math.round((windowHeight - 460) / 5)));
+  const keyHeight = Math.max(44, Math.min(60, Math.floor((windowHeight - insets.top - insets.bottom - 500) / 5)));
 
   const press = (key: string) => {
     if (missing === 'amount') setMissing(null);
@@ -319,8 +321,8 @@ const styles = StyleSheet.create({
   currency: { color: colors.textMuted, marginBottom: padding.sm },
   group: { gap: gap.xs },
   // Chips scroll to the edge of the screen.
-  bleed: { marginHorizontal: -padding.md, flexGrow: 0 },
-  chips: { gap: gap.xs, paddingHorizontal: padding.md },
+  bleed: { marginHorizontal: -screenMargin.side, flexGrow: 0 },
+  chips: { gap: gap.xs, paddingHorizontal: screenMargin.side },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: gap.xs },
   muted: { color: colors.textMuted },
   error: { color: colors.expense },

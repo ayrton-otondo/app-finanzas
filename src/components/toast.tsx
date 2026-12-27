@@ -4,7 +4,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Transaction } from '@/data/types';
-import { colors, gap, padding, radius, type } from '@/theme';
+import { colors, gap, padding, radius, screenMargin, type } from '@/theme';
 
 import { PressableScale } from './pressable-scale';
 
@@ -63,7 +63,7 @@ export function useToast() {
 }
 
 const styles = StyleSheet.create({
-  position: { position: 'absolute', left: padding.md, right: padding.md, alignItems: 'center', pointerEvents: 'box-none' },
+  position: { position: 'absolute', left: screenMargin.side, right: screenMargin.side, alignItems: 'center', pointerEvents: 'box-none' },
   toast: {
     flexDirection: 'row',
     alignItems: 'center',

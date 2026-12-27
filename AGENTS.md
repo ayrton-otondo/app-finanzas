@@ -20,6 +20,7 @@ Publish the web version: `./scripts/deploy-web.sh`.
 - Categories have no colors. In the Inicio bars all corners are rounded, the emoji and the amount under it sit at the foot of the bar, no category name, and no container around the bar. Bar height compares categories with each other. User's decision.
 - Glass is only for the main controls: `IconButton`, `Pill` (list, date, frequency) and the expense/income switches; the green primary buttons keep their glow. Cards, chips, keypad and fields are flat. Bars are dark grey. User's decision.
 - Amounts show their decimals smaller than the whole part (`src/components/amount.tsx`). User's decision.
+- Screen edges use `screenMargin` from the theme (24 at the sides, 20 above). Horizontal lists scroll to the edge. User's decision.
 - Green is only for the main action and income. Selection uses `colors.bgSelected`.
 - Dark mode only. UI text is in Spanish. Default currency is BOB.
 

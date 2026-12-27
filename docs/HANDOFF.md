@@ -2,6 +2,9 @@
 
 Newest entry first.
 
+## Wider screen margins (Claude)
+- `screenMargin` in the theme: 24 at the sides (was 16) and 20 above (was 8), on every screen, the bottom buttons and the toast.
+
 ## Rounded bars and smaller decimals (Claude)
 - `CategoryBar`: all corners rounded; emoji and amount stay at the foot while the bar grows behind them.
 - `Amount` draws smaller decimals in the balance, the switch, the bars, the lists and the form. Sentences in Configuración keep normal decimals.

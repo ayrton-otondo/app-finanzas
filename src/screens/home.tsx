@@ -22,7 +22,7 @@ import { TransactionRow } from '@/components/transaction-row';
 import { sampleTransactions } from '@/data/seed';
 import { useStore } from '@/data/store';
 import type { Kind } from '@/data/types';
-import { colors, fitNumber, gap, padding, radius, shadows, type } from '@/theme';
+import { colors, fitNumber, gap, padding, radius, screenMargin, shadows, type } from '@/theme';
 import {
   comparison,
   currencySymbol,
@@ -102,7 +102,7 @@ export function Home() {
     <Background>
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + padding.xs, paddingBottom: insets.bottom + 120 }]}>
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + screenMargin.top, paddingBottom: insets.bottom + 120 }]}>
         <View style={styles.topBar}>
           <View style={styles.listPill}>
             <Pill label={list.name} onPress={() => setSheet('list')} />
@@ -149,7 +149,7 @@ export function Home() {
             </View>
 
             {highest > 0 && (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.bars}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.bars}>
                 {bars.map(({ category: c, spent }) => {
                   const budget = data.budgets[c.id];
                   return (
@@ -283,7 +283,7 @@ export function Home() {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: padding.md, gap: gap.lg },
+  content: { paddingHorizontal: screenMargin.side, gap: gap.lg },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: gap.sm },
   listPill: { flex: 1, alignItems: 'flex-start' },
   total: { alignItems: 'center', gap: gap['2xs'] },
@@ -300,7 +300,9 @@ const styles = StyleSheet.create({
     marginTop: padding.xs,
     padding: padding['2xs'],
   },
-  bars: { flexGrow: 1, justifyContent: 'center', gap: gap.xs },
+  // Bars scroll to the edge of the screen.
+  bleed: { marginHorizontal: -screenMargin.side },
+  bars: { flexGrow: 1, paddingHorizontal: screenMargin.side, justifyContent: 'center', gap: gap.xs },
   day: { gap: gap.xs },
   dayHeader: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: padding.xs },
   muted: { color: colors.textMuted },
@@ -309,8 +311,8 @@ const styles = StyleSheet.create({
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, pointerEvents: 'none' },
   actions: {
     position: 'absolute',
-    left: padding.md,
-    right: padding.md,
+    left: screenMargin.side,
+    right: screenMargin.side,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
