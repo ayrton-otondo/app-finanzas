@@ -62,7 +62,7 @@ export function Home() {
             <Pill label={list.name} onPress={() => setSheet('list')} />
           </View>
           <IconButton icon="calendar" label="Elegir período" onPress={() => setSheet('period')} />
-          <IconButton icon="sliders" label="Configuración" onPress={() => router.push('/settings')} />
+          <IconButton icon="settings" label="Configuración" onPress={() => router.push('/settings')} />
         </View>
 
         {search !== null ? (
