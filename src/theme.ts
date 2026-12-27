@@ -23,8 +23,8 @@ export const colors = {
   expense: '#f97066',
   income: '#32d583',
   warning: '#fdb022',
-  bar: '#454b51',
-  barSelected: '#6a7178',
+  bar: '#2a2f34',
+  barSelected: '#4a5157',
   overlayScrim: '#000000a3',
 } as const;
 

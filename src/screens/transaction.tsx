@@ -8,6 +8,7 @@ import { Button } from '@/components/button';
 import { Calendar } from '@/components/calendar';
 import { Chip } from '@/components/chip';
 import { GlassSurface } from '@/components/glass-surface';
+import { GlassThumb } from '@/components/glass-thumb';
 import { IconButton } from '@/components/icon-button';
 import { KeypadKey } from '@/components/keypad-key';
 import { Pill } from '@/components/pill';
@@ -17,7 +18,6 @@ import { Confirm, Field, Option, Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { newId, useStore } from '@/data/store';
 import type { Frequency, Kind } from '@/data/types';
-import { transition } from '@/motion';
 import { colors, fitNumber, gap, padding, radius, type } from '@/theme';
 import { centsToInput, dayLabel, toCents } from '@/utils/finance';
 
@@ -161,9 +161,10 @@ export function TransactionScreen() {
           <GlassSurface borderRadius={radius.full} style={styles.toggle}>
             {(['expense', 'income'] as const).map((k) => (
               <PressableScale key={k} accessibilityState={{ selected: kind === k }} onPress={() => setKind(k)}>
-                <Animated.View style={[styles.kind, { backgroundColor: kind === k ? colors.glassFillStrong : 'transparent' }, transition(['backgroundColor'])]}>
+                <View style={styles.kind}>
+                  <GlassThumb active={kind === k} />
                   <Text style={[type.body, kind !== k && styles.muted]}>{k === 'expense' ? 'Gasto' : 'Ingreso'}</Text>
-                </Animated.View>
+                </View>
               </PressableScale>
             ))}
           </GlassSurface>
@@ -310,7 +311,7 @@ export function TransactionScreen() {
 const styles = StyleSheet.create({
   header: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   toggle: { flexDirection: 'row', padding: padding['2xs'] },
-  kind: { minHeight: 40, justifyContent: 'center', paddingHorizontal: padding.md, borderRadius: radius.full },
+  kind: { minHeight: 40, justifyContent: 'center', paddingHorizontal: padding.md },
   amountBlock: { alignItems: 'center' },
   amountRow: { flexDirection: 'row', alignItems: 'flex-end', gap: gap.xs, maxWidth: '100%' },
   currency: { color: colors.textMuted, marginBottom: padding.sm },

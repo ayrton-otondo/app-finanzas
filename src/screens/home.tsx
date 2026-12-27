@@ -126,7 +126,7 @@ export function Home() {
                 </Animated.Text>
                 <Text style={[type.body, styles.currency]}>{currency}</Text>
               </View>
-              <GlassSurface borderRadius={radius.lg} style={styles.stats}>
+              <GlassSurface borderRadius={radius.full} style={styles.stats}>
                 <StatPill kind="expense" value={formatShort(sum.expense)} active={kind === 'expense'} onPress={() => toggleKind('expense')} />
                 <StatPill kind="income" value={formatShort(sum.income)} active={kind === 'income'} onPress={() => toggleKind('income')} />
               </GlassSurface>
@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
   currency: { color: colors.textMuted, marginBottom: padding.sm },
   stats: {
     flexDirection: 'row',
-    alignSelf: 'stretch',
+    maxWidth: '100%',
     gap: gap['2xs'],
     marginTop: padding.xs,
     padding: padding['2xs'],

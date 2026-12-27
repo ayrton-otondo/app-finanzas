@@ -1,34 +1,37 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { transition } from '@/motion';
 import { colors, fitNumber, gap, padding, radius, type } from '@/theme';
 
+import { GlassThumb } from './glass-thumb';
 import { PressableScale } from './pressable-scale';
 
 type Props = { kind: 'expense' | 'income'; value: string; active?: boolean; onPress?: () => void };
 
+/** One side of the switch in Inicio. The dot gives the kind; screen readers get its name. */
 export function StatPill({ kind, value, active = false, onPress }: Props) {
-  const name = kind === 'expense' ? 'Gastos' : 'Ingresos';
   return (
-    <PressableScale style={styles.grow} onPress={onPress} accessibilityState={{ selected: active }} accessibilityLabel={`${name}: ${value}`}>
-      <Animated.View style={[styles.pill, { backgroundColor: active ? colors.glassFillStrong : 'transparent' }, transition(['backgroundColor'])]}>
-        <View style={styles.name}>
-          <View style={[styles.dot, { backgroundColor: colors[kind] }]} />
-          <Text style={[type.caption, styles.secondary]}>{name}</Text>
-        </View>
-        <Text numberOfLines={1} style={fitNumber(type.headline, value, 14)}>
+    <PressableScale
+      style={styles.shrink}
+      onPress={onPress}
+      accessibilityState={{ selected: active }}
+      accessibilityLabel={`${kind === 'expense' ? 'Gastos' : 'Ingresos'}: ${value}`}>
+      <View style={styles.pill}>
+        <GlassThumb active={active} />
+        <View style={[styles.dot, { backgroundColor: colors[kind] }]} />
+        <Animated.Text
+          numberOfLines={1}
+          style={[fitNumber(type.body, value, 13), { color: active ? colors.textPrimary : colors.textSecondary }, transition(['color'])]}>
           {value}
-        </Text>
-      </Animated.View>
+        </Animated.Text>
+      </View>
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  grow: { flex: 1 },
-  pill: { alignItems: 'center', paddingHorizontal: padding.sm, paddingVertical: padding.xs, borderRadius: radius.lg - padding['2xs'] },
-  name: { flexDirection: 'row', alignItems: 'center', gap: gap.xs },
-  secondary: { color: colors.textSecondary },
+  shrink: { flexShrink: 1 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: gap.xs, minHeight: 44, paddingHorizontal: padding.lg },
   dot: { width: 8, height: 8, borderRadius: radius.full },
 });
